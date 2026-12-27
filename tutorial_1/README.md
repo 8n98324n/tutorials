@@ -49,9 +49,7 @@ The teaching dataset integrates large-sample psychometric scales ($N = 500 / 231
 | **Google Drive (International / Academic)** | https://drive.google.com/drive/folders/1efSXGLqV9Rih1O4u_TqVUrr76HRvxc2u?usp=sharing |
 | **Baidu Pan (Mainland China)** | https://pan.baidu.com/p/s/11aAWtjZWU7pW8ZsauXPLgQ?pwd=bv2t (Extraction code: `bv2t`) |
 
-Unzip into `PsychAI_OmniDemo_v1/` (recommended location: `datasets_downloads/PsychAI_OmniDemo_v1` inside your PsychAI Scientist data folder). You can also scan the Baidu Pan QR code:
-
-<img src="./assets/baidu_pan_qr.png" alt="Baidu Pan Dataset QR Code" width="180" />
+Unzip into `PsychAI_OmniDemo_v1/` (recommended location: `datasets_downloads/PsychAI_OmniDemo_v1` inside your PsychAI Scientist data folder).
 
 #### Option B: Re-Download & Assemble from Original Public Sources
 

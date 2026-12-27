@@ -47,9 +47,7 @@
 | **Google Drive（海外／學術網路推薦）** | https://drive.google.com/drive/folders/1efSXGLqV9Rih1O4u_TqVUrr76HRvxc2u?usp=sharing |
 | **百度網盤（中國大陸推薦）** | https://pan.baidu.com/p/s/11aAWtjZWU7pW8ZsauXPLgQ?pwd=bv2t （提取碼：`bv2t`） |
 
-下載後解壓為 `PsychAI_OmniDemo_v1/` 資料夾即可（建議存放於 PsychAI Scientist 的 `datasets_downloads/PsychAI_OmniDemo_v1`）。亦可掃描下方二維碼開啟百度網盤：
-
-<img src="./assets/baidu_pan_qr.png" alt="百度網盤資料集下載二維碼" width="180" />
+下載後解壓為 `PsychAI_OmniDemo_v1/` 資料夾即可（建議存放於 PsychAI Scientist 的 `datasets_downloads/PsychAI_OmniDemo_v1`）。
 
 #### 方式 B：從各公開原始來源一鍵腳本重新下載並本機組裝
 
