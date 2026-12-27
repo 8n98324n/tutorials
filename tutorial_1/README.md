@@ -22,13 +22,15 @@ This directory is the complete, zero-fabrication reproduction package for the fl
 
 ---
 
-## Multilingual Documentation Hub
+## Online Book & Documentation (English)
 
-| Language | 15-Chapter Manual (Markdown) | 15 Standalone PDFs | Combined Manual | Full Manuscript |
-| :--- | :--- | :--- | :--- | :--- |
-| **English** | [`docs/en/manual_chapters/`](./docs/en/manual_chapters/00_Table_of_Contents.md) | [`docs/en/manual_pdfs/`](./docs/en/manual_pdfs/) | [Full Manual (EN)](./docs/en/PsychAI_Scientist_User_Manual_and_Principles_en.md) | [Full Paper (EN)](./docs/en/PsychAI_Tutorial1_Full_Manuscript_en.md) |
-| **繁體中文** | [`docs/zh-TW/manual_chapters/`](./docs/zh-TW/manual_chapters/00_目錄與手冊導覽.md) | [`docs/zh-TW/manual_pdfs/`](./docs/zh-TW/manual_pdfs/) | [完整手冊（繁中）](./docs/zh-TW/PsychAI_Scientist_User_Manual_and_Principles_zhTW.md) | [完整論文（繁中）](./docs/zh-TW/PsychAI_Tutorial1_Full_Manuscript_zhTW.md) |
-| **简体中文** | [`docs/zh-CN/manual_chapters/`](./docs/zh-CN/manual_chapters/00_目录与手册导航.md) | [`docs/zh-CN/manual_pdfs/`](./docs/zh-CN/manual_pdfs/) | [完整手册（简中）](./docs/zh-CN/PsychAI_Scientist_User_Manual_and_Principles_zhCN.md) | [完整论文（简中）](./docs/zh-CN/PsychAI_Tutorial1_Full_Manuscript_zhCN.md) |
+| Resource | Link |
+| :--- | :--- |
+| **📖 Online Book (English Edition)** | **[https://8n98324n.github.io/tutorials/](https://8n98324n.github.io/tutorials/)** |
+| **15-Chapter Manual (Markdown)** | [`docs/en/manual_chapters/00_Table_of_Contents.md`](./docs/en/manual_chapters/00_Table_of_Contents.md) |
+| **15 Standalone PDFs (No References)** | [`docs/en/manual_pdfs/`](./docs/en/manual_pdfs/) |
+| **Combined Manual (Single Markdown)** | [`PsychAI_Scientist_User_Manual_and_Principles_en.md`](./docs/en/PsychAI_Scientist_User_Manual_and_Principles_en.md) |
+| **Full Empirical Manuscript (APA)** | [`PsychAI_Tutorial1_Full_Manuscript_en.md`](./docs/en/PsychAI_Tutorial1_Full_Manuscript_en.md) |
 
 > All three language editions share a single deduplicated set of 49 verified figures in [`psychai_outputs/`](./psychai_outputs/). Raw datasets and CSV feature tables are strictly excluded from Git (`.gitignore`).
 

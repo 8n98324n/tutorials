@@ -22,13 +22,15 @@
 
 ---
 
-## 多语言手册与论文导航
+## 在线电子书与文档导航（简体中文版）
 
-| 语言版本 | 15 章使用手册（Markdown） | 15 份独立 PDF | 手册合订本 | 完整实证论文 |
-| :--- | :--- | :--- | :--- | :--- |
-| **简体中文** | [`docs/zh-CN/manual_chapters/`](./docs/zh-CN/manual_chapters/00_目录与手册导航.md) | [`docs/zh-CN/manual_pdfs/`](./docs/zh-CN/manual_pdfs/) | [完整手册（简中）](./docs/zh-CN/PsychAI_Scientist_User_Manual_and_Principles_zhCN.md) | [完整论文（简中）](./docs/zh-CN/PsychAI_Tutorial1_Full_Manuscript_zhCN.md) |
-| **繁體中文** | [`docs/zh-TW/manual_chapters/`](./docs/zh-TW/manual_chapters/00_目錄與手冊導覽.md) | [`docs/zh-TW/manual_pdfs/`](./docs/zh-TW/manual_pdfs/) | [完整手冊（繁中）](./docs/zh-TW/PsychAI_Scientist_User_Manual_and_Principles_zhTW.md) | [完整論文（繁中）](./docs/zh-TW/PsychAI_Tutorial1_Full_Manuscript_zhTW.md) |
-| **English** | [`docs/en/manual_chapters/`](./docs/en/manual_chapters/00_Table_of_Contents.md) | [`docs/en/manual_pdfs/`](./docs/en/manual_pdfs/) | [Full Manual (EN)](./docs/en/PsychAI_Scientist_User_Manual_and_Principles_en.md) | [Full Paper (EN)](./docs/en/PsychAI_Tutorial1_Full_Manuscript_en.md) |
+| 资源类型 | 链接 |
+| :--- | :--- |
+| **📖 在线电子书（简体中文版）** | **[https://8n98324n.github.io/tutorials/zh/](https://8n98324n.github.io/tutorials/zh/)** |
+| **15 章使用手册（Markdown）** | [`docs/zh-CN/manual_chapters/00_目录与手册导航.md`](./docs/zh-CN/manual_chapters/00_目录与手册导航.md) |
+| **15 份独立 PDF（无参考文献）** | [`docs/zh-CN/manual_pdfs/`](./docs/zh-CN/manual_pdfs/) |
+| **完整手册合订本** | [`PsychAI_Scientist_User_Manual_and_Principles_zhCN.md`](./docs/zh-CN/PsychAI_Scientist_User_Manual_and_Principles_zhCN.md) |
+| **完整实证论文成稿** | [`PsychAI_Tutorial1_Full_Manuscript_zhCN.md`](./docs/zh-CN/PsychAI_Tutorial1_Full_Manuscript_zhCN.md) |
 
 > 三种语言版本共享同一份 [`psychai_outputs/`](./psychai_outputs/) 下的 49 幅真实输出图件（零重复占用空间）；所有原始数据集与 CSV 特征表均已通过 `.gitignore` 严格排除不上传。
 
