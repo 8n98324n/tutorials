@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "strategy": "stacking",
+  "strategyLabel": "🧩 堆叠元学习融合 (Stacking Meta-Learner)",
+  "modalities": [
+    "facial",
+    "audio",
+    "text",
+    "thermal"
+  ],
+  "modalityLabels": [
+    "🎭 视觉表情 (Facial)",
+    "🎙️ 语音声学 (Audio)",
+    "📝 文本词典 (Text)",
+    "🌡️ 红外热成像 (Thermal)"
+  ],
+  "dvSource": "master_metadata.csv",
+  "dvColumn": "arousal_group",
+  "nSamples": 36,
+  "metricName": "ROC-AUC",
+  "unimodalScores": {
+    "facial": 0.8576,
+    "audio": 0.8681,
+    "text": 0.4306,
+    "thermal": 0.1267
+  },
+  "fusedScore": 0.8229,
+  "bestUnimodalScore": 0.8681,
+  "deltaGain": -0.0452,
+  "modalityWeights": {
+    "facial": 0.405,
+    "audio": 0.092,
+    "text": 0.063,
+    "thermal": 0.44
+  },
+  "featureCounts": {
+    "facial": 29,
+    "audio": 29,
+    "text": 15,
+    "thermal": 12
+  },
+  "plotUrl": "/api/stage4/figure?path=%2Fmnt%2Fc%2FWorking%2Fgoogle%2FProgramming%2FPython%2Fwsl3%2Fgithub_sync%2Ftutorials%2Ftutorial_2%2Fpsychai_outputs%2Fmultimodal_fusion%2Ffusion_stacking_compare.png",
+  "updatedAt": "2026-12-26 08:48:52"
+}

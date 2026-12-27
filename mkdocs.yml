@@ -1,0 +1,135 @@
+site_name: PsychAI Scientist User Manual & Tutorials
+site_url: https://8n98324n.github.io/tutorials/
+repo_url: https://github.com/8n98324n/tutorials
+repo_name: 8n98324n/tutorials
+docs_dir: book_src
+site_dir: site
+copyright: >-
+  Copyright &copy; 2026
+  <a href="https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm" target="_blank">Prof. Shiqun Liu (Ivan Liu)</a> ·
+  AI &amp; Positive Psychology Lab, Bay Area School of Applied Psychology, Beijing Normal University
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: light blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+          site_name: PsychAI Scientist Manual & Tutorials
+        - locale: zh-TW
+          name: 繁體中文
+          build: true
+          site_name: PsychAI Scientist 完整使用手冊與實戰範例
+          nav_translations:
+            Home: 首頁與資料集下載
+            "Part I · Core Analysis Toolboxes": 第一篇 · 核心分析工具箱原理手冊
+            "Part II · Workbench User Manual": 第二篇 · 全流程工作台使用手冊
+            "Part III · Worked Case Study & Full Paper": 第三篇 · 實戰案例演練與完整論文
+            "Ch 01 · Preprocessing & Feature Engineering": 第 01 章 · 資料預處理與特徵工程
+            "Ch 02 · Psychometrics & Reliability": 第 02 章 · 心理測量與信效度
+            "Ch 03 · Traditional Statistics & Robustness": 第 03 章 · 傳統機制統計與穩健防線
+            "Ch 04 · Ten Unimodal Sensing Channels": 第 04 章 · 十類原始單模態工具箱
+            "Ch 05 · NLP & Computer Vision": 第 05 章 · 自然語言處理與計算機視覺
+            "Ch 06 · LLM Reasoning & Multimodal Fusion": 第 06 章 · 大語言模型與多模態融合
+            "Ch 07 · Machine Learning & RL": 第 07 章 · 機器學習與強化學習
+            "Ch 08 · Setup, Projects & Model Routing": 第 08 章 · 平台部署、專案與模型路由
+            "Ch 09 · Stages 1–4.1 Design & Scheduling": 第 09 章 · 階段 1–4.1 設計與排程
+            "Ch 10 · Visualization, Falsification & Submission": 第 10 章 · 視覺化、證偽與寫作投稿
+            "Ch 11 · Case Launch & Data Mounting": 第 11 章 · 實戰啟動與資料掛載覆盤
+            "Ch 12 · Study 1 Walkthrough": 第 12 章 · 研究一實操覆盤
+            "Ch 13 · Study 2 Walkthrough": 第 13 章 · 研究二實操覆盤
+            "Ch 14 · Study 3 & Submission Walkthrough": 第 14 章 · 研究三與投稿收官覆盤
+            "Ch 15 · Full Empirical Manuscript": 第 15 章 · 完整可投稿實證論文成稿
+        - locale: zh-CN
+          name: 简体中文
+          build: true
+          site_name: PsychAI Scientist 完整使用手册与实战范例
+          nav_translations:
+            Home: 首页与数据集下载
+            "Part I · Core Analysis Toolboxes": 第一篇 · 核心分析工具箱原理手册
+            "Part II · Workbench User Manual": 第二篇 · 全流程工作台使用手册
+            "Part III · Worked Case Study & Full Paper": 第三篇 · 实战案例演练与完整论文
+            "Ch 01 · Preprocessing & Feature Engineering": 第 01 章 · 数据预处理与特征工程
+            "Ch 02 · Psychometrics & Reliability": 第 02 章 · 心理测量与信效度
+            "Ch 03 · Traditional Statistics & Robustness": 第 03 章 · 传统机制统计与稳健防线
+            "Ch 04 · Ten Unimodal Sensing Channels": 第 04 章 · 十类原始单模态工具箱
+            "Ch 05 · NLP & Computer Vision": 第 05 章 · 自然语言处理与计算机视觉
+            "Ch 06 · LLM Reasoning & Multimodal Fusion": 第 06 章 · 大语言模型与多模态融合
+            "Ch 07 · Machine Learning & RL": 第 07 章 · 机器学习与强化学习
+            "Ch 08 · Setup, Projects & Model Routing": 第 08 章 · 平台部署、项目与模型路由
+            "Ch 09 · Stages 1–4.1 Design & Scheduling": 第 09 章 · 阶段 1–4.1 设计与调度
+            "Ch 10 · Visualization, Falsification & Submission": 第 10 章 · 可视化、证伪与写作投稿
+            "Ch 11 · Case Launch & Data Mounting": 第 11 章 · 实战启动与数据挂载复盘
+            "Ch 12 · Study 1 Walkthrough": 第 12 章 · 研究一实操复盘
+            "Ch 13 · Study 2 Walkthrough": 第 13 章 · 研究二实操复盘
+            "Ch 14 · Study 3 & Submission Walkthrough": 第 14 章 · 研究三与投稿收官复盘
+            "Ch 15 · Full Empirical Manuscript": 第 15 章 · 完整可投稿实证论文成稿
+
+nav:
+  - Home: index.md
+  - "Part I · Core Analysis Toolboxes":
+      - "Ch 01 · Preprocessing & Feature Engineering": ch01.md
+      - "Ch 02 · Psychometrics & Reliability": ch02.md
+      - "Ch 03 · Traditional Statistics & Robustness": ch03.md
+      - "Ch 04 · Ten Unimodal Sensing Channels": ch04.md
+      - "Ch 05 · NLP & Computer Vision": ch05.md
+      - "Ch 06 · LLM Reasoning & Multimodal Fusion": ch06.md
+      - "Ch 07 · Machine Learning & RL": ch07.md
+  - "Part II · Workbench User Manual":
+      - "Ch 08 · Setup, Projects & Model Routing": ch08.md
+      - "Ch 09 · Stages 1–4.1 Design & Scheduling": ch09.md
+      - "Ch 10 · Visualization, Falsification & Submission": ch10.md
+  - "Part III · Worked Case Study & Full Paper":
+      - "Ch 11 · Case Launch & Data Mounting": ch11.md
+      - "Ch 12 · Study 1 Walkthrough": ch12.md
+      - "Ch 13 · Study 2 Walkthrough": ch13.md
+      - "Ch 14 · Study 3 & Submission Walkthrough": ch14.md
+      - "Ch 15 · Full Empirical Manuscript": ch15.md

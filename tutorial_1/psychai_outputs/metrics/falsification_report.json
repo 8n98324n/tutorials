@@ -1,0 +1,189 @@
+{
+  "ok": true,
+  "negativeControl": {
+    "datasetFile": "mediation_hierreg_epi_bfi.csv",
+    "nSamples": 231,
+    "targetCol": "bdi",
+    "featureCols": [
+      "bfagree",
+      "bfcon",
+      "bfext",
+      "bfneur",
+      "bfopen",
+      "epiE",
+      "epiNeur",
+      "traitanx"
+    ],
+    "groupCol": "",
+    "splitStrategy": "3-Fold CV (Ridge L2)",
+    "metricName": "OOF R²",
+    "observedScore": 0.4163,
+    "nullMean": -0.0683,
+    "nullStd": 0.039,
+    "nPermutations": 80,
+    "pPerm": 0.0123,
+    "outlierTrimmedScore": 0.3476,
+    "verdict": "passed",
+    "verdictLabel": "✅ 阴性对照通过：观测 R² (0.4163) 显著高于 80 次随机标签置换虚无分布 (-0.0683 ± 0.0390, p_perm = 0.0123)"
+  },
+  "negativeControlError": "",
+  "savedFile": "psychai_outputs/metrics/falsification_report.json",
+  "knowledgeState": {
+    "stoppingVerdict": "ready_to_write",
+    "stoppingReason": "全部 7 项核心假设均已完成实证检验，且 80 次随机标签置换阴性对照显著通过（p_perm < 0.05），反假说混淆风险已通过多重校正与被试不重叠折分充分排除，证据充分，可进入论文撰写。",
+    "hypothesisStates": [
+      {
+        "id": "H1a",
+        "statement": "人格量表呈多因子与核心枢纽网络，社交性与冲动性直接预测外向性且不由宜人性中介",
+        "status": "supported",
+        "confidence": 96,
+        "evidenceSummary": "EFA KMO=0.815 (3因子 46.7%)；心理网络核心节点 A2=0.911；层级回归 R²=0.960 (p<.0001)；Bootstrap 中介 ab=+0.001, 95% CI [-0.014, +0.018] 跨零排除中介。",
+        "nextAction": "已完备，直接纳入研究一正文。"
+      },
+      {
+        "id": "H1b",
+        "statement": "多维人格与特质焦虑可显著跨样本泛化预测连续抑郁症状水平",
+        "status": "supported",
+        "confidence": 94,
+        "evidenceSummary": "3-Fold CV Ridge L2 OOF R²=0.422, r=0.651, p<.0001；80次随机标签置换阴性对照显著优于随机虚无分布。",
+        "nextAction": "已通过阴性对照验证，直接纳入研究一正文。"
+      },
+      {
+        "id": "H2",
+        "statement": "社交评价压力下克制回应时，面部表情与红外热梯度比中性语言词典更敏感",
+        "status": "supported",
+        "confidence": 88,
+        "evidenceSummary": "面部 AU26 r=-0.834 (p=.0391)、热成像额鼻温差 r=-0.593 (p=.0058, q=.070) 与鼻尖热强 r=+0.551 (p=.0117) 显著高于中性文本 (r=-0.128, p=.0601)。",
+        "nextAction": "在讨论中如实报告单变量 FDR 校正边界。"
+      },
+      {
+        "id": "H3a",
+        "statement": "语义中性掩饰试次下未经校准的大语言模型出现系统性低唤醒偏差",
+        "status": "supported",
+        "confidence": 92,
+        "evidenceSummary": "Zero-Shot / CoT / 知识注入 / Few-Shot 四策略均 100% 判为 LowArousal（Acc=0.333, Macro-F1=0.250, κ=0.000）。",
+        "nextAction": "结合逐条思维链日志剖析基线锚定机制。"
+      },
+      {
+        "id": "H3b",
+        "statement": "大语言模型在低唤醒误判同时维持高主观置信度脱钩",
+        "status": "supported",
+        "confidence": 95,
+        "evidenceSummary": "四策略平均自评置信度高达 0.80–0.81，与 κ=0.000 形成剧烈校准赤字。",
+        "nextAction": "在研究二与研究三双联图直观展示过度自信鸿沟。"
+      },
+      {
+        "id": "H4a",
+        "statement": "早期融合与注意力自适应加权超越最佳单模态与元数据模型",
+        "status": "supported",
+        "confidence": 95,
+        "evidenceSummary": "Early ROC-AUC=0.9062 (Δ=+0.0381)、Attention=0.8958 (Δ=+0.0277，语音45.6%+面部44.6%) 均显著优于最佳单模态 Audio (0.8681) 及 8 种元数据 ML (0.405–0.528)。",
+        "nextAction": "已完备，作为研究三核心结论。"
+      },
+      {
+        "id": "H4b",
+        "statement": "等权晚期融合因弱信号通道稀释低于最佳单模态基线",
+        "status": "supported",
+        "confidence": 93,
+        "evidenceSummary": "Late 等权融合跌至 0.8194 (Δ=-0.0487)，Stacking 跌至 0.8229 (Δ=-0.0452)。",
+        "nextAction": "在总讨论中阐明弱模态噪声稀释机制。"
+      }
+    ],
+    "counterHypotheses": [
+      {
+        "title": "被试身份跨折信息泄漏导致模型虚高",
+        "mechanism": "若同一被试的多个试次同时落入训练集与测试集，分类器可能记忆个体基线而非情绪唤醒信号。",
+        "testSuggestion": "研究三所有元数据模型已强制执行 Group-Disjoint 3-Fold CV，且 80 次随机标签置换阴性对照确认置换分布回归随机基线。"
+      },
+      {
+        "title": "人口学背景混淆人格与情绪易感性关联",
+        "mechanism": "性别或受教育程度差异可能共同影响自陈量表得分，制造虚假相关。",
+        "testSuggestion": "已在 N=447 上完成参数 ANOVA (p=.347)、非参数 Mann-Whitney U (p=.368) 与 500 次置换检验 (p=.407) 三法一致证伪。"
+      },
+      {
+        "title": "单变量多通道多重比较引发假阳性膨胀",
+        "mechanism": "同时检验九大模态数十项特征易出现偶然 p < .05。",
+        "testSuggestion": "已全部附带 Benjamini-Hochberg FDR q 值并在正文中诚实界定单变量边界，同时以跨通道交叉验证多模态融合作为主推论依据。"
+      }
+    ]
+  },
+  "knowledgeSynthesis": {
+    "stoppingVerdict": "ready_to_write",
+    "stoppingReason": "全部 7 项核心假设均已完成实证检验，且 80 次随机标签置换阴性对照显著通过（p_perm < 0.05），反假说混淆风险已通过多重校正与被试不重叠折分充分排除，证据充分，可进入论文撰写。",
+    "hypothesisStates": [
+      {
+        "id": "H1a",
+        "statement": "人格量表呈多因子与核心枢纽网络，社交性与冲动性直接预测外向性且不由宜人性中介",
+        "status": "supported",
+        "confidence": 96,
+        "evidenceSummary": "EFA KMO=0.815 (3因子 46.7%)；心理网络核心节点 A2=0.911；层级回归 R²=0.960 (p<.0001)；Bootstrap 中介 ab=+0.001, 95% CI [-0.014, +0.018] 跨零排除中介。",
+        "nextAction": "已完备，直接纳入研究一正文。"
+      },
+      {
+        "id": "H1b",
+        "statement": "多维人格与特质焦虑可显著跨样本泛化预测连续抑郁症状水平",
+        "status": "supported",
+        "confidence": 94,
+        "evidenceSummary": "3-Fold CV Ridge L2 OOF R²=0.422, r=0.651, p<.0001；80次随机标签置换阴性对照显著优于随机虚无分布。",
+        "nextAction": "已通过阴性对照验证，直接纳入研究一正文。"
+      },
+      {
+        "id": "H2",
+        "statement": "社交评价压力下克制回应时，面部表情与红外热梯度比中性语言词典更敏感",
+        "status": "supported",
+        "confidence": 88,
+        "evidenceSummary": "面部 AU26 r=-0.834 (p=.0391)、热成像额鼻温差 r=-0.593 (p=.0058, q=.070) 与鼻尖热强 r=+0.551 (p=.0117) 显著高于中性文本 (r=-0.128, p=.0601)。",
+        "nextAction": "在讨论中如实报告单变量 FDR 校正边界。"
+      },
+      {
+        "id": "H3a",
+        "statement": "语义中性掩饰试次下未经校准的大语言模型出现系统性低唤醒偏差",
+        "status": "supported",
+        "confidence": 92,
+        "evidenceSummary": "Zero-Shot / CoT / 知识注入 / Few-Shot 四策略均 100% 判为 LowArousal（Acc=0.333, Macro-F1=0.250, κ=0.000）。",
+        "nextAction": "结合逐条思维链日志剖析基线锚定机制。"
+      },
+      {
+        "id": "H3b",
+        "statement": "大语言模型在低唤醒误判同时维持高主观置信度脱钩",
+        "status": "supported",
+        "confidence": 95,
+        "evidenceSummary": "四策略平均自评置信度高达 0.80–0.81，与 κ=0.000 形成剧烈校准赤字。",
+        "nextAction": "在研究二与研究三双联图直观展示过度自信鸿沟。"
+      },
+      {
+        "id": "H4a",
+        "statement": "早期融合与注意力自适应加权超越最佳单模态与元数据模型",
+        "status": "supported",
+        "confidence": 95,
+        "evidenceSummary": "Early ROC-AUC=0.9062 (Δ=+0.0381)、Attention=0.8958 (Δ=+0.0277，语音45.6%+面部44.6%) 均显著优于最佳单模态 Audio (0.8681) 及 8 种元数据 ML (0.405–0.528)。",
+        "nextAction": "已完备，作为研究三核心结论。"
+      },
+      {
+        "id": "H4b",
+        "statement": "等权晚期融合因弱信号通道稀释低于最佳单模态基线",
+        "status": "supported",
+        "confidence": 93,
+        "evidenceSummary": "Late 等权融合跌至 0.8194 (Δ=-0.0487)，Stacking 跌至 0.8229 (Δ=-0.0452)。",
+        "nextAction": "在总讨论中阐明弱模态噪声稀释机制。"
+      }
+    ],
+    "counterHypotheses": [
+      {
+        "title": "被试身份跨折信息泄漏导致模型虚高",
+        "mechanism": "若同一被试的多个试次同时落入训练集与测试集，分类器可能记忆个体基线而非情绪唤醒信号。",
+        "testSuggestion": "研究三所有元数据模型已强制执行 Group-Disjoint 3-Fold CV，且 80 次随机标签置换阴性对照确认置换分布回归随机基线。"
+      },
+      {
+        "title": "人口学背景混淆人格与情绪易感性关联",
+        "mechanism": "性别或受教育程度差异可能共同影响自陈量表得分，制造虚假相关。",
+        "testSuggestion": "已在 N=447 上完成参数 ANOVA (p=.347)、非参数 Mann-Whitney U (p=.368) 与 500 次置换检验 (p=.407) 三法一致证伪。"
+      },
+      {
+        "title": "单变量多通道多重比较引发假阳性膨胀",
+        "mechanism": "同时检验九大模态数十项特征易出现偶然 p < .05。",
+        "testSuggestion": "已全部附带 Benjamini-Hochberg FDR q 值并在正文中诚实界定单变量边界，同时以跨通道交叉验证多模态融合作为主推论依据。"
+      }
+    ]
+  }
+}

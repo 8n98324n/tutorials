@@ -1,0 +1,22 @@
+# Never commit downloaded or assembled datasets into the tutorials Git repository
+data/
+_raw_sources/
+PsychAI_OmniDemo_v1/
+*.mp4
+*.avi
+*.flv
+*.wav
+*.edf
+*.zip
+*.tar
+*.tar.gz
+*.jpeg
+*.jpg
+*.png
+# Allow only documentation figures under psychai_outputs/ and assets/ so Markdown manuals render on GitHub
+!psychai_outputs/**/*.png
+!assets/*.png
+*.csv
+*.tsv
+__pycache__/
+.DS_Store

@@ -1,0 +1,163 @@
+{
+  "ok": true,
+  "modality": "text",
+  "dvSource": "master_metadata.csv",
+  "dvColumn": "dv_intensity",
+  "testType": "Pearson r",
+  "nMatched": 216,
+  "significantCount": 0,
+  "results": [
+    {
+      "feature": "punct_emphasis_ratio",
+      "test": "Pearson r",
+      "stat": -0.1281,
+      "statLabel": "r = -0.128",
+      "p": 0.0601,
+      "effect": 0.0164,
+      "effectLabel": "R² = 0.016",
+      "significant": false
+    },
+    {
+      "feature": "popl_self_reference",
+      "test": "Pearson r",
+      "stat": -0.1056,
+      "statLabel": "r = -0.106",
+      "p": 0.1219,
+      "effect": 0.0111,
+      "effectLabel": "R² = 0.011",
+      "significant": false
+    },
+    {
+      "feature": "popl_agency_drive",
+      "test": "Pearson r",
+      "stat": 0.0949,
+      "statLabel": "r = 0.095",
+      "p": 0.1646,
+      "effect": 0.009,
+      "effectLabel": "R² = 0.009",
+      "significant": false
+    },
+    {
+      "feature": "token_count",
+      "test": "Pearson r",
+      "stat": 0.0858,
+      "statLabel": "r = 0.086",
+      "p": 0.2093,
+      "effect": 0.0074,
+      "effectLabel": "R² = 0.007",
+      "significant": false
+    },
+    {
+      "feature": "popl_collective_we",
+      "test": "Pearson r",
+      "stat": -0.0784,
+      "statLabel": "r = -0.078",
+      "p": 0.2512,
+      "effect": 0.0061,
+      "effectLabel": "R² = 0.006",
+      "significant": false
+    },
+    {
+      "feature": "popl_epistemic_hedging",
+      "test": "Pearson r",
+      "stat": 0.0671,
+      "statLabel": "r = 0.067",
+      "p": 0.326,
+      "effect": 0.0045,
+      "effectLabel": "R² = 0.005",
+      "significant": false
+    },
+    {
+      "feature": "popl_cognitive_causal",
+      "test": "Pearson r",
+      "stat": 0.0657,
+      "statLabel": "r = 0.066",
+      "p": 0.3362,
+      "effect": 0.0043,
+      "effectLabel": "R² = 0.004",
+      "significant": false
+    },
+    {
+      "feature": "popl_somatic_perceptual",
+      "test": "Pearson r",
+      "stat": 0.0621,
+      "statLabel": "r = 0.062",
+      "p": 0.3636,
+      "effect": 0.0039,
+      "effectLabel": "R² = 0.004",
+      "significant": false
+    },
+    {
+      "feature": "popl_affect_negative",
+      "test": "Pearson r",
+      "stat": -0.0418,
+      "statLabel": "r = -0.042",
+      "p": 0.5412,
+      "effect": 0.0017,
+      "effectLabel": "R² = 0.002",
+      "significant": false
+    },
+    {
+      "feature": "type_token_ratio",
+      "test": "Pearson r",
+      "stat": 0.0308,
+      "statLabel": "r = 0.031",
+      "p": 0.6523,
+      "effect": 0.001,
+      "effectLabel": "R² = 0.001",
+      "significant": false
+    },
+    {
+      "feature": "popl_epistemic_certainty",
+      "test": "Pearson r",
+      "stat": -0.0298,
+      "statLabel": "r = -0.030",
+      "p": 0.6631,
+      "effect": 0.0009,
+      "effectLabel": "R² = 0.001",
+      "significant": false
+    },
+    {
+      "feature": "popl_social_relational",
+      "test": "Pearson r",
+      "stat": -0.026,
+      "statLabel": "r = -0.026",
+      "p": 0.7039,
+      "effect": 0.0007,
+      "effectLabel": "R² = 0.001",
+      "significant": false
+    },
+    {
+      "feature": "affect_balance",
+      "test": "Pearson r",
+      "stat": 0.0205,
+      "statLabel": "r = 0.020",
+      "p": 0.7648,
+      "effect": 0.0004,
+      "effectLabel": "R² = 0.000",
+      "significant": false
+    },
+    {
+      "feature": "popl_affect_positive",
+      "test": "Pearson r",
+      "stat": -0.0084,
+      "statLabel": "r = -0.008",
+      "p": 0.9025,
+      "effect": 0.0001,
+      "effectLabel": "R² = 0.000",
+      "significant": false
+    },
+    {
+      "feature": "avg_sentence_len",
+      "test": "Pearson r",
+      "stat": 0.008,
+      "statLabel": "r = 0.008",
+      "p": 0.9074,
+      "effect": 0.0001,
+      "effectLabel": "R² = 0.000",
+      "significant": false
+    }
+  ],
+  "plotUrl": "/api/fs/image?path=%2Fmnt%2Fc%2FWorking%2Fgoogle%2FProgramming%2FPython%2Fwsl3%2Fgithub_sync%2Ftutorials%2Ftutorial_2%2Fpsychai_outputs%2Funimodal_text%2Ftext_univariate.png",
+  "updatedAt": "2026-12-26 21:38:37"
+}

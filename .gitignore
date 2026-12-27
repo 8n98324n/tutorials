@@ -1,0 +1,5 @@
+# Generated online book build artifacts (rebuilt automatically by GitHub Actions)
+book_src/
+site/
+__pycache__/
+.DS_Store
