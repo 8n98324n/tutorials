@@ -57,7 +57,7 @@ plugins:
       docs_structure: suffix
       fallback_to_default: true
       reconfigure_material: true
-      reconfigure_search: true
+      reconfigure_search: false
       languages:
         - locale: en
           default: true
@@ -88,7 +88,7 @@ plugins:
             "Ch 13 · Study 2 Walkthrough": 第 13 章 · 研究二實操覆盤
             "Ch 14 · Study 3 & Submission Walkthrough": 第 14 章 · 研究三與投稿收官覆盤
             "Ch 15 · Full Empirical Manuscript": 第 15 章 · 完整可投稿實證論文成稿
-        - locale: zh-CN
+        - locale: zh
           name: 简体中文
           build: true
           site_name: PsychAI Scientist 完整使用手册与实战范例

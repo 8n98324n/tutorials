@@ -6,7 +6,7 @@
 
 **端到端可复现多模态科研工作流、完整算法手册与公开数据集一键脚本**
 
-[English](./README.md) | [繁體中文](./README.zh-TW.md) | **简体中文** | **[📖 在线电子书阅读](https://8n98324n.github.io/tutorials/zh-CN/)**
+[English](./README.md) | [繁體中文](./README.zh-TW.md) | **简体中文** | **[📖 在线电子书阅读](https://8n98324n.github.io/tutorials/zh/)**
 
 </div>
 

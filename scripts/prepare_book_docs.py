@@ -22,7 +22,7 @@ for folder in ("psychai_outputs", "assets"):
 HOME_MAP = [
     ("README.md", "index.md", "en"),
     ("README.zh-TW.md", "index.zh-TW.md", "zh-TW"),
-    ("README.zh-CN.md", "index.zh-CN.md", "zh-CN"),
+    ("README.zh-CN.md", "index.zh.md", "zh-CN"),
 ]
 
 for src_fn, dst_fn, lang in HOME_MAP:
@@ -51,7 +51,7 @@ for src_fn, dst_fn, lang in HOME_MAP:
 LANG_SUFFIX = {
     "en": "",
     "zh-TW": ".zh-TW",
-    "zh-CN": ".zh-CN",
+    "zh-CN": ".zh",
 }
 
 for lang, suffix in LANG_SUFFIX.items():
