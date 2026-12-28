@@ -1,12 +1,12 @@
-<div align="right"><sub>Version: <b>v1.0.0</b> · Last Updated: <b>2026-12-27</b></sub></div>
+<div align="right"><sub>Version: v1.0.0 · Last Updated: 2026-12-27</sub></div>
 
 <div align="center">
 
 # PsychAI Scientist Tutorials
 
-**End-to-End Reproducible Multimodal Research Workflows, Algorithm Manuals, and Public-Dataset Scripts**
+End-to-End Reproducible Multimodal Research Workflows, Algorithm Manuals, and Public-Dataset Scripts
 
-**English** | [繁體中文](./README.zh-TW.md) | [简体中文](./README.zh-CN.md)
+English | [繁體中文](./README.zh-TW.md) | [简体中文](./README.zh-CN.md)
 
 </div>
 
@@ -14,9 +14,9 @@
 
 ## Overview
 
-This repository hosts official tutorials, user manuals, public-dataset reconstruction scripts, and verified benchmark figures for **[PsychAI Scientist](https://github.com/8n98324n/PsychAI_Scientist)** and the core **[`psychai`](https://github.com/8n98324n/psychai)** Python library. This project is developed by **Prof. Shiqun Liu (Ivan Liu)**, Artificial Intelligence and Positive Psychology Research Group, Bay Area School of Applied Psychology, Beijing Normal University ([Personal Webpage](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)).
+This repository hosts official tutorials, user manuals, public-dataset reconstruction scripts, and verified benchmark figures for [PsychAI Scientist](https://github.com/8n98324n/PsychAI_Scientist) and the core [`psychai`](https://github.com/8n98324n/psychai) Python library. This project is developed by Prof. Shiqun Liu (Ivan Liu), Artificial Intelligence and Positive Psychology Research Group, Bay Area School of Applied Psychology, Beijing Normal University ([Personal Webpage](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)).
 
-> **📖 Online Book (English Edition)**: Read the complete 15-chapter User Manual, Algorithm Principles Guide, and End-to-End Worked Case Study directly in your browser at **[https://8n98324n.github.io/tutorials/](https://8n98324n.github.io/tutorials/)**
+> 📖 Online Book (English Edition): Read the complete 15-chapter User Manual, Algorithm Principles Guide, and End-to-End Worked Case Study directly in your browser at [https://8n98324n.github.io/tutorials/](https://8n98324n.github.io/tutorials/)
 
 ## Available Tutorials
 
@@ -27,8 +27,30 @@ This repository hosts official tutorials, user manuals, public-dataset reconstru
 ## Quick Start
 
 1. Download [PsychAI Scientist](https://github.com/8n98324n/PsychAI_Scientist) and launch it with one click (`start_psychai_scientist.bat` on Windows / `Start_PsychAI_Scientist.command` on macOS).
-2. Read the **[Online Book (English)](https://8n98324n.github.io/tutorials/)** or open [`tutorial_1/README.md`](./tutorial_1/README.md) to obtain `PsychAI_OmniDemo_v1` (via Google Drive, Baidu Pan, or `download_data.py`) and reproduce the entire 3-study workflow.
+2. Read the [Online Book (English)](https://8n98324n.github.io/tutorials/) or open [`tutorial_1/README.md`](./tutorial_1/README.md) to obtain `PsychAI_OmniDemo_v1` (via Google Drive, Baidu Pan, or `download_data.py`) and reproduce the entire 3-study workflow.
+
+## Third-Party Licenses & Compliance Notice
+
+This project integrates, wraps, or adapts workflows and libraries from the open-source research community—including **ASReview** (Apache-2.0), **OpenScientist** (Apache-2.0), **BabelDOC** (AGPL-3.0), **PaperPush** (GPL-3.0), **IS2AI Thermal Landmarks** (MIT), **MediaPipe** (Apache-2.0), **PyMuPDF** (AGPL-3.0), **openSMILE** (MIT wrapper; underlying binary is **non-commercial academic research only** unless separately licensed from audEERING GmbH), and public benchmark datasets (**CREMA-D** ODbL v1.0, **BIDMC** ODC-By v1.0, **NeuroKit2** MIT, **GoEmotions** Apache-2.0, **KTH / UCI EEG** Open Research).
+
+- All adapted/modified Apache-2.0, MIT, BSD, GPL-3.0, and AGPL-3.0 components are FSF-compatible with this repository's license, retain their original upstream copyright notices, and clearly document our modifications.
+- Public datasets retain their own original licenses and are **not** covered by this repository's software license.
+- See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for the complete license matrix, modification disclosures, and non-endorsement notice.
 
 ## License
 
 Code and documentation in this repository are released under [LICENSE](./LICENSE). Public datasets retain their original open research licenses.
+
+## AI Assistance & Authorship Disclosure
+
+In accordance with open-science transparency standards, we clearly disclose the respective roles of the human author and AI tools in this repository:
+
+- Human Author Leadership (Prof. Shiqun Liu / Ivan Liu): Designed the worked empirical case studies (including the 3-study *"Words vs. Feelings"* multimodal paradigm), selected and vetted all public benchmark datasets, designed the 15-chapter user manual and algorithm-principles outline, and audited all empirical outputs and APA interpretations.
+- Role of AI Assistants (Authoring & Tooling): Under human supervision and verification, AI assistants helped draft and translate the bilingual 15-chapter user manual, online book build scripts, and one-click dataset reconstruction utilities.
+- Zero-Fabrication Guarantee: Every numerical table, statistical test result, and 300-DPI figure (including all 49 benchmark figures) in this repository is deterministically generated by the reproducible Python scripts included here — never fabricated by an LLM.
+
+## Open-Source Acknowledgments & Referenced Projects
+
+The reproducible scripts and benchmark examples in this repository rely on the following open-source datasets and scientific libraries:
+- Public Benchmark Datasets: [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D) (ODbL v1.0) and [CHIPS Thermal Face Dataset](https://github.com/dev-chip/chips-thermal-face-dataset), alongside classic psychology benchmarks (`epi.bfi`, `sleepstudy`, `HolzingerSwineford1939`).
+- Scientific Python Libraries: [MediaPipe](https://github.com/google-ai-edge/mediapipe), [openSMILE](https://github.com/audeering/opensmile-python), [SHAP](https://github.com/shap/shap), [scikit-learn](https://github.com/scikit-learn/scikit-learn), [statsmodels](https://github.com/statsmodels/statsmodels), [PyTorch](https://github.com/pytorch/pytorch), [Gensim](https://github.com/piskvorky/gensim), [jieba](https://github.com/fxsjy/jieba), and [Plotly](https://github.com/plotly/plotly.py).

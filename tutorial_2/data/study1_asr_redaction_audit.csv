@@ -1,0 +1,5 @@
+text_source,version,n,acc_5fold,macro_f1,kappa
+text_step25,raw_asr,100,0.75,0.747,0.6646
+text_step25,plot_redacted_asr,100,0.65,0.6348,0.5282
+text_all_steps,raw_asr,100,0.81,0.8036,0.7446
+text_all_steps,plot_redacted_asr,100,0.61,0.6003,0.4725

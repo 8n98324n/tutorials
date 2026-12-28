@@ -1,0 +1,5 @@
+asr_scope,target,n,r2_cond_only,r2_cond_plus_tfidf_ridgecv,r2_cond_plus_svd5_ridgecv,r2_cond_plus_svd10_ridgecv,delta_ridgecv,delta_svd5
+text_step25,Self_Sympathy,99,0.722,0.7073,0.7054,0.6825,-0.0147,-0.0165
+text_step25,Self_Inspiration,99,0.4361,0.4609,0.4294,0.455,0.0248,-0.0067
+text_all_steps,Self_Sympathy,99,0.722,0.7182,0.7267,0.7308,-0.0037,0.0048
+text_all_steps,Self_Inspiration,99,0.4361,0.4162,0.4591,0.432,-0.0199,0.023

@@ -1,0 +1,13 @@
+n_shared,m1_better,m2_better,diff,p_mcnemar,dataset,contrast
+89,30,12,0.2022,0.0079,rltd,vat_zeroshot_vs_vision
+90,22,15,0.0778,0.324,rltd,vat_zeroshot_vs_cot
+94,17,15,0.0213,0.8601,rltd,vat_zeroshot_vs_knowinj
+94,20,16,0.0426,0.6177,rltd,vat_zeroshot_vs_agentic
+228,35,24,0.0482,0.1925,chsimsv2,vat_zeroshot_vs_vision
+223,40,13,0.1211,0.0003,chsimsv2,vat_zeroshot_vs_cot
+228,39,15,0.1053,0.0015,chsimsv2,vat_zeroshot_vs_knowinj
+228,38,15,0.1009,0.0022,chsimsv2,vat_zeroshot_vs_agentic
+320,92,9,0.2594,0.0,mu3d,vat_zeroshot_vs_vision
+319,41,35,0.0188,0.5666,mu3d,vat_zeroshot_vs_cot
+320,17,8,0.0281,0.1078,mu3d,vat_zeroshot_vs_knowinj
+320,20,12,0.025,0.2153,mu3d,vat_zeroshot_vs_agentic

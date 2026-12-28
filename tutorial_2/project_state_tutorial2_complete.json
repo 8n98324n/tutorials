@@ -1,0 +1,2030 @@
+{
+  "researchTrack": "empirical",
+  "projectId": "tutorial_2_psych_ssl",
+  "projectName": "教学范例2：多模态大模型解决心理学小样本学习 (Psych-SSL V4)",
+  "researchType": "empirical",
+  "currentStage": 4,
+  "srStage": 1,
+  "runMode": "copilot",
+  "completedStages": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "srCompletedStages": [],
+  "localFolderPath": "./tutorial_2",
+  "stage1": {
+    "topic": "Addressing the Psychological Small-Sample Learning Problem (Psych-SSL) with Multimodal Large Language Models: Measurement Safeguards, Cross-Model Replication, and Generalization Across Subtle States",
+    "hypotheses": [
+      {
+        "id": "H1",
+        "text": "H1 (Psych-SSL 性能优势): 在心理学小样本标注条件（N ≈ 100）下，预训练多模态大模型（MLLM）显著优于基于对应多模态特征训练的传统监督式机器学习模型。",
+        "locked": true
+      },
+      {
+        "id": "H2",
+        "text": "H2 (模态渐进与生理文字化融合): 逐步融合视觉、语音、文本以及经单模态提取后转译为自然语言的生理特征（热成像/rPPG），可系统性提升情绪与心理状态识别准确率。",
+        "locked": true
+      },
+      {
+        "id": "H3",
+        "text": "H3 (适应策略层级): 在小样本条件下，结构化多智能体证据整合（Agentic / CARE-MAS / MODA v2）与轻量级参数适应（LoRA SFT / Frozen Head-FT）优于单次零样本提示。",
+        "locked": true
+      },
+      {
+        "id": "H4",
+        "text": "H4 (心理测量效度与三效标分离): MLLM 连续评分具有构念选择性（2×2 ANOVA 同构 η² > 异构 η²），且在控制实验条件后仍显著追踪盲评观察者共识，同时揭示外显表达与单题自评的分离。",
+        "locked": true
+      },
+      {
+        "id": "H5",
+        "text": "H5 (跨模型与跨数据集泛化): Study 1 的 Psych-SSL 规律可在本地开源 7B 模型（Qwen2.5-Omni-7B，Study 2）上复现，并泛化至 RLTD、MU3D 与 CH-SIMS-v2 三大细微情绪语料库（Study 3）。",
+        "locked": true
+      }
+    ]
+  },
+  "stage2": {
+    "designSummary": "三研究递进架构：Study 1（道德升华 2×2 诱导，N=100，Gemini 2.5 Flash 15配置 + 传统ML + 3效度防线）→ Study 2（同数据集本地开源 Qwen2.5-Omni-7B 跨模型复现 + CARE-MAS/MODA v2 + LoRA SFT）→ Study 3（RLTD 法庭谎言 N=108、MU3D 2×2 欺骗 N=320、CH-SIMS-v2 细微不一致情感 N=228 跨数据集零样本与冻结表征 Head-FT 泛化）。"
+  },
+  "stage3": {
+    "sourceTab": "local",
+    "localSubType": "self_collected",
+    "rawPreservationLock": true,
+    "uploadedItems": [
+      {
+        "id": "T2_DATA_STUDY1",
+        "name": "Study 1 道德升华脱敏指标与效度审计表（N=100，无原始视频/PII）",
+        "origin": "📦 Tutorial 2 脱敏复现包（data/）",
+        "format": "CSV Bundle",
+        "path": "./data/study1_significance_frozen.csv",
+        "n": "100",
+        "modalities": [
+          "Tabular",
+          "Observer Ratings",
+          "Self-Report",
+          "ASR Audit"
+        ],
+        "groupKey": "pid",
+        "status": "ready"
+      },
+      {
+        "id": "T2_DATA_STUDY2",
+        "name": "Study 2 Qwen2.5-Omni-7B 本地开源复现与生理文字化表（N=100）",
+        "origin": "📦 Tutorial 2 脱敏复现包（data/）",
+        "format": "CSV + JSON",
+        "path": "./data/study2_classification_sig.csv",
+        "n": "100",
+        "modalities": [
+          "MLLM Predictions",
+          "Verbalized Physio",
+          "ANOVA/Partial Corr"
+        ],
+        "groupKey": "pid",
+        "status": "ready"
+      },
+      {
+        "id": "T2_DATA_STUDY3",
+        "name": "Study 3 跨数据集细微情绪泛化表（RLTD / MU3D / CH-SIMS-v2）",
+        "origin": "📦 Tutorial 2 脱敏复现包（data/）",
+        "format": "CSV Bundle",
+        "path": "./data/study4_unified_3corpus_summary.csv",
+        "n": "656",
+        "modalities": [
+          "RLTD (108)",
+          "MU3D (320)",
+          "CH-SIMS-v2 (228)"
+        ],
+        "groupKey": "dataset",
+        "status": "ready"
+      }
+    ],
+    "selectedPublicIds": [],
+    "selectedSharedIds": [],
+    "collectChatHistory": []
+  },
+  "stage4": {
+    "pageTab": "analysis",
+    "rightMode": "manual",
+    "activeToolbox": "llm",
+    "aiRecAccepted": true,
+    "selectedStats": [
+      "anova_lmm",
+      "corr_partial",
+      "nonparam_group",
+      "hierarchical_reg"
+    ],
+    "selectedMl": [
+      "rf_model",
+      "logreg_l2",
+      "ridge_lasso"
+    ],
+    "selectedPsych": [],
+    "selectedUnimodals": [],
+    "selectedLlmStrategies": [
+      "zero_shot",
+      "cot",
+      "knowledge_inj",
+      "few_shot",
+      "agentic",
+      "lora_sft",
+      "head_ft"
+    ],
+    "targetLlmModelId": "m_qwen25_omni_7b_v4",
+    "cloudModelId": "m_gemini_25_flash_v4",
+    "localModelId": "m_qwen25_omni_7b_v4",
+    "llmModalities": [
+      "vision",
+      "audio",
+      "text",
+      "thermal",
+      "cardiac"
+    ],
+    "statsRobustness": {
+      "bootstrap": true,
+      "permutation": true,
+      "fdr": true
+    },
+    "statsVariableSpec": {
+      "tablePath": "./data/study2_construct_anova.csv",
+      "tableName": "study2_construct_anova.csv",
+      "dv": "pred_sympathy, pred_inspiration",
+      "ivs": [
+        "exp_condition",
+        "verbalized_physio"
+      ],
+      "groupCol": "exp_condition"
+    },
+    "mlOptions": {
+      "calibration": true,
+      "gridSearch": false
+    },
+    "mlSpec": {
+      "tablePath": "./data/study1_significance_frozen.csv",
+      "targetCol": "exp_condition",
+      "taskType": "classification",
+      "featureCols": [
+        "vision_au",
+        "audio_egemaps",
+        "physio_thermal_rppg",
+        "asr_tfidf"
+      ]
+    },
+    "mlParams": {
+      "rf_model": {
+        "n_estimators": 300,
+        "max_depth": 6
+      },
+      "logreg_l2": {
+        "C": 0.01,
+        "cv_folds": 5
+      },
+      "ridge_lasso": {
+        "alpha": 100.0
+      }
+    },
+    "llmSpec": {
+      "tablePath": "./data/study2_classification_sig.csv",
+      "targetCol": "exp_condition"
+    },
+    "analysisCards": {
+      "stats_anova_lmm": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "📊 研究1-2 · 构念效度 2×2 ANOVA（同情×启发同构与异构效果量）",
+        "collapsed": false,
+        "_ts": 1798418825171,
+        "result": {
+          "ok": true,
+          "methodKey": "anova_lmm",
+          "title": "📊 ANOVA / 构念效度组间差异分析（study2_construct_anova.csv）",
+          "librarySource": "psychai.statistics.stats_analyzers.AnovaLmmAnalyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study2_construct_anova.csv",
+            "dv": "pred_sympathy, pred_inspiration",
+            "group": "exp_condition (2×2 Sympathy × Inspiration)",
+            "robustness": [
+              "bootstrap",
+              "permutation",
+              "fdr"
+            ]
+          },
+          "part1": {
+            "title": "研究 1（Gemini 2.5 Flash）与研究 2（Qwen2.5-Omni-7B）构念效度对照总览",
+            "summary": "使用 2×2（同情诱导 × 启发诱导）方差分析检验 MLLM 连续评分的选择性效度（同构主效应 η² 应显著高于异构交叉效应 η²）。数据来源：data/study2_construct_anova.csv（N = 100）。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure2_Study1_vs_Study2_Replication.png"
+          },
+          "part2": {
+            "title": "Study 2（Qwen2.5-Omni-7B）各配置 2×2 构念效度 ANOVA 汇总表",
+            "columns": [
+              "配置 (Config)",
+              "N",
+              "Symp 同构 η²",
+              "Symp p 值",
+              "Insp 同构 η²",
+              "Insp p 值"
+            ],
+            "rows": [
+              {
+                "配置 (Config)": "exp1_vision",
+                "N": "102",
+                "Symp 同构 η²": "0.000",
+                "Symp p 值": "1.0000",
+                "Insp 同构 η²": "0.022",
+                "Insp p 值": "0.1366"
+              },
+              {
+                "配置 (Config)": "exp2_va_nosem",
+                "N": "100",
+                "Symp 同构 η²": "0.068",
+                "Symp p 值": "0.0093",
+                "Insp 同构 η²": "0.564",
+                "Insp p 值": "0.0000"
+              },
+              {
+                "配置 (Config)": "exp3_vat",
+                "N": "100",
+                "Symp 同构 η²": "0.013",
+                "Symp p 值": "0.2661",
+                "Insp 同构 η²": "0.430",
+                "Insp p 值": "0.0000"
+              },
+              {
+                "配置 (Config)": "exp4_vat_physio",
+                "N": "100",
+                "Symp 同构 η²": "0.114",
+                "Symp p 值": "0.0007",
+                "Insp 同构 η²": "0.499",
+                "Insp p 值": "0.0000"
+              },
+              {
+                "配置 (Config)": "exp5_cot",
+                "N": "100",
+                "Symp 同构 η²": "0.071",
+                "Symp p 值": "0.0081",
+                "Insp 同构 η²": "0.353",
+                "Insp p 值": "0.0000"
+              },
+              {
+                "配置 (Config)": "exp6_knowinj",
+                "N": "100",
+                "Symp 同构 η²": "0.001",
+                "Symp p 值": "0.8248",
+                "Insp 同构 η²": "0.395",
+                "Insp p 值": "0.0000"
+              },
+              {
+                "配置 (Config)": "exp7_fewshot",
+                "N": "100",
+                "Symp 同构 η²": "0.273",
+                "Symp p 值": "0.0000",
+                "Insp 同构 η²": "0.200",
+                "Insp p 值": "0.0000"
+              },
+              {
+                "配置 (Config)": "exp9_agentic",
+                "N": "100",
+                "Symp 同构 η²": "0.056",
+                "Symp p 值": "0.0194",
+                "Insp 同构 η²": "0.158",
+                "Insp p 值": "0.0001"
+              }
+            ]
+          },
+          "part3": {
+            "title": "构念效度复现图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure2_Study1_vs_Study2_Replication.png",
+            "apaSentence": "Two-way 2×2 ANOVAs on Qwen2.5-Omni-7B continuous scores (N = 100) demonstrated selective construct alignment: for exp4_vat_physio, Sympathy congruent η² = 0.114 (p = .0007) and Inspiration congruent η² = 0.499 (p < .0001); for exp7_fewshot, Sympathy congruent η² rose to 0.273 (p < .0001) alongside Inspiration congruent η² = 0.200 (p < .0001)."
+          }
+        }
+      },
+      "stats_corr_partial": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "📈 研究1-2 · 三效标分离与刺激内偏相关（条件 / 观察者 / 自评）",
+        "collapsed": false,
+        "_ts": 1798418825172,
+        "result": {
+          "ok": true,
+          "methodKey": "corr_partial",
+          "title": "📈 相关与刺激内偏相关分析（study2_validity_partial.csv）",
+          "librarySource": "psychai.statistics.stats_analyzers.CorrPartialAnalyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study2_validity_partial.csv",
+            "ivs": [
+              "pred_sympathy",
+              "pred_inspiration"
+            ],
+            "dv": "self_report & observer_av_consensus (控制实验条件)"
+          },
+          "part1": {
+            "title": "三效标分离诊断图（实验诱导条件 vs 盲评观察者共识 vs 被试自评）",
+            "summary": "控制实验诱导条件后计算刺激内偏 Spearman ρ，检验 MLLM 评分是否真正追踪个体外显情绪表达（观察者共识）而非仅依赖影片条件分类。数据来源：data/study2_validity_partial.csv。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png"
+          },
+          "part2": {
+            "title": "零阶与刺激内偏相关（Self-Report vs Observer Consensus）实算表",
+            "columns": [
+              "配置",
+              "构念维度",
+              "自评零阶 ρ",
+              "自评偏相关 ρ (95% CI)",
+              "观察者零阶 ρ",
+              "观察者偏相关 ρ (p)"
+            ],
+            "rows": [
+              {
+                "配置": "exp1_vision",
+                "构念维度": "Sympathy",
+                "自评零阶 ρ": "-",
+                "自评偏相关 ρ (95% CI)": "0.000 [0.0, 0.0]",
+                "观察者零阶 ρ": "-",
+                "观察者偏相关 ρ (p)": "0.000 (p=1.0000)"
+              },
+              {
+                "配置": "exp1_vision",
+                "构念维度": "Inspiration",
+                "自评零阶 ρ": "0.098",
+                "自评偏相关 ρ (95% CI)": "-0.002 [-0.08, 0.067]",
+                "观察者零阶 ρ": "-0.004",
+                "观察者偏相关 ρ (p)": "-0.201 (p=0.0465)"
+              },
+              {
+                "配置": "exp2_va_nosem",
+                "构念维度": "Sympathy",
+                "自评零阶 ρ": "0.221",
+                "自评偏相关 ρ (95% CI)": "-0.020 [-0.205, 0.195]",
+                "观察者零阶 ρ": "0.329",
+                "观察者偏相关 ρ (p)": "0.181 (p=0.1024)"
+              },
+              {
+                "配置": "exp2_va_nosem",
+                "构念维度": "Inspiration",
+                "自评零阶 ρ": "0.552",
+                "自评偏相关 ρ (95% CI)": "0.192 [-0.013, 0.393]",
+                "观察者零阶 ρ": "0.707",
+                "观察者偏相关 ρ (p)": "0.312 (p=0.0025)"
+              },
+              {
+                "配置": "exp3_vat",
+                "构念维度": "Sympathy",
+                "自评零阶 ρ": "0.094",
+                "自评偏相关 ρ (95% CI)": "-0.089 [-0.317, 0.154]",
+                "观察者零阶 ρ": "0.101",
+                "观察者偏相关 ρ (p)": "-0.084 (p=0.4228)"
+              },
+              {
+                "配置": "exp3_vat",
+                "构念维度": "Inspiration",
+                "自评零阶 ρ": "0.551",
+                "自评偏相关 ρ (95% CI)": "0.234 [0.025, 0.413]",
+                "观察者零阶 ρ": "0.693",
+                "观察者偏相关 ρ (p)": "0.380 (p=0.0015)"
+              },
+              {
+                "配置": "exp4_vat_physio",
+                "构念维度": "Sympathy",
+                "自评零阶 ρ": "0.291",
+                "自评偏相关 ρ (95% CI)": "-0.016 [-0.258, 0.228]",
+                "观察者零阶 ρ": "0.407",
+                "观察者偏相关 ρ (p)": "0.202 (p=0.0510)"
+              },
+              {
+                "配置": "exp4_vat_physio",
+                "构念维度": "Inspiration",
+                "自评零阶 ρ": "0.573",
+                "自评偏相关 ρ (95% CI)": "0.227 [-0.005, 0.417]",
+                "观察者零阶 ρ": "0.657",
+                "观察者偏相关 ρ (p)": "0.237 (p=0.0135)"
+              },
+              {
+                "配置": "exp5_cot",
+                "构念维度": "Sympathy",
+                "自评零阶 ρ": "0.295",
+                "自评偏相关 ρ (95% CI)": "-0.075 [-0.264, 0.134]",
+                "观察者零阶 ρ": "0.415",
+                "观察者偏相关 ρ (p)": "0.178 (p=0.1034)"
+              },
+              {
+                "配置": "exp5_cot",
+                "构念维度": "Inspiration",
+                "自评零阶 ρ": "0.599",
+                "自评偏相关 ρ (95% CI)": "0.435 [0.226, 0.598]",
+                "观察者零阶 ρ": "0.534",
+                "观察者偏相关 ρ (p)": "0.260 (p=0.0055)"
+              },
+              {
+                "配置": "exp6_knowinj",
+                "构念维度": "Sympathy",
+                "自评零阶 ρ": "0.127",
+                "自评偏相关 ρ (95% CI)": "-0.004 [-0.2, 0.195]",
+                "观察者零阶 ρ": "0.170",
+                "观察者偏相关 ρ (p)": "0.022 (p=0.8451)"
+              },
+              {
+                "配置": "exp6_knowinj",
+                "构念维度": "Inspiration",
+                "自评零阶 ρ": "0.427",
+                "自评偏相关 ρ (95% CI)": "0.126 [-0.079, 0.321]",
+                "观察者零阶 ρ": "0.657",
+                "观察者偏相关 ρ (p)": "0.384 (p=0.0005)"
+              },
+              {
+                "配置": "exp7_fewshot",
+                "构念维度": "Sympathy",
+                "自评零阶 ρ": "0.413",
+                "自评偏相关 ρ (95% CI)": "0.031 [-0.16, 0.255]",
+                "观察者零阶 ρ": "0.515",
+                "观察者偏相关 ρ (p)": "0.234 (p=0.0250)"
+              },
+              {
+                "配置": "exp7_fewshot",
+                "构念维度": "Inspiration",
+                "自评零阶 ρ": "0.343",
+                "自评偏相关 ρ (95% CI)": "0.156 [-0.052, 0.356]",
+                "观察者零阶 ρ": "0.427",
+                "观察者偏相关 ρ (p)": "0.202 (p=0.0545)"
+              },
+              {
+                "配置": "exp9_agentic",
+                "构念维度": "Sympathy",
+                "自评零阶 ρ": "0.232",
+                "自评偏相关 ρ (95% CI)": "0.049 [-0.143, 0.228]",
+                "观察者零阶 ρ": "0.313",
+                "观察者偏相关 ρ (p)": "0.187 (p=0.0825)"
+              },
+              {
+                "配置": "exp9_agentic",
+                "构念维度": "Inspiration",
+                "自评零阶 ρ": "0.333",
+                "自评偏相关 ρ (95% CI)": "0.112 [-0.094, 0.303]",
+                "观察者零阶 ρ": "0.463",
+                "观察者偏相关 ρ (p)": "0.221 (p=0.0305)"
+              }
+            ]
+          },
+          "part3": {
+            "title": "三效标效度分离可视化与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png",
+            "apaSentence": "Controlling for experimental induction condition (N = 99), Qwen2.5-Omni-7B Inspiration ratings significantly tracked blinded audiovisual human observers within identical stimuli across exp2_va_nosem (partial ρ = .312, p = .0025), exp3_vat (partial ρ = .380, p = .0015), exp4_vat_physio (partial ρ = .237, p = .0135), and exp6_knowinj (partial ρ = .384, p = .0005), while exp5_cot also showed robust within-condition self-report alignment (partial ρ = .435, 95% CI [.226, .598], p = .0005)."
+          }
+        }
+      },
+      "stats_nonparam_group": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "⚖️ 研究2 · McNemar Holm-FDR 配对检验与 10k 打乱身份置换诊断",
+        "collapsed": false,
+        "_ts": 1798418825173,
+        "result": {
+          "ok": true,
+          "methodKey": "nonparam_group",
+          "title": "⚖️ 非参数配对检验（McNemar Holm）与置换诊断（study2_holm_contrasts.csv & study2_shuffled_identity.csv）",
+          "librarySource": "psychai.statistics.stats_analyzers.NonparamGroupAnalyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study2_holm_contrasts.csv + data/study2_shuffled_identity.csv",
+            "robustness": [
+              "permutation (10,000)",
+              "fdr / holm"
+            ]
+          },
+          "part1": {
+            "title": "配对 McNemar 检验与条件内打乱身份（Shuffled-Identity）超额相关检验",
+            "summary": "防堵审稿人关于“模型仅记住影片类别而非识别个体差异”的质疑：在同一实验条件内随机置换受试者身份 10,000 次，验证观测相关显著高于条件置换基线（Excess ρ > 0）。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png"
+          },
+          "part2": {
+            "title": "Study 2 配对 McNemar（Holm 校正）与打乱身份超额相关汇总",
+            "columns": [
+              "检验项目 / 对比",
+              "N",
+              "差异 / Excess ρ",
+              "原始 p 值",
+              "Holm 校正 p / 结论"
+            ],
+            "rows": [
+              {
+                "检验项目 / 对比": "[McNemar] Exp 3 vs Exp 1 (Vision -> V+A+T)",
+                "N": "100",
+                "差异 / Excess ρ": "+19.0% (28胜/9负)",
+                "原始 p 值": "0.0026",
+                "Holm 校正 p / 结论": "p_holm = 0.0208"
+              },
+              {
+                "检验项目 / 对比": "[McNemar] Exp 3 vs Exp 2 (V+A -> V+A+T)",
+                "N": "100",
+                "差异 / Excess ρ": "-8.0% (4胜/12负)",
+                "原始 p 值": "0.0768",
+                "Holm 校正 p / 结论": "p_holm = 0.4608"
+              },
+              {
+                "检验项目 / 对比": "[McNemar] Exp 4 vs Exp 3 (V+A+T -> +Physio)",
+                "N": "100",
+                "差异 / Excess ρ": "+9.0% (12胜/3负)",
+                "原始 p 值": "0.0352",
+                "Holm 校正 p / 结论": "p_holm = 0.2464"
+              },
+              {
+                "检验项目 / 对比": "[McNemar] Exp 4 vs Exp 2 (V+A -> +Physio)",
+                "N": "100",
+                "差异 / Excess ρ": "+1.0% (9胜/8负)",
+                "原始 p 值": "1.0000",
+                "Holm 校正 p / 结论": "p_holm = 1.0000"
+              },
+              {
+                "检验项目 / 对比": "[McNemar] Exp 5 vs Exp 3 (CoT)",
+                "N": "100",
+                "差异 / Excess ρ": "-3.0% (13胜/16负)",
+                "原始 p 值": "0.7111",
+                "Holm 校正 p / 结论": "p_holm = 1.0000"
+              },
+              {
+                "检验项目 / 对比": "[McNemar] Exp 6 vs Exp 3 (KnowInj)",
+                "N": "100",
+                "差异 / Excess ρ": "-5.0% (16胜/21负)",
+                "原始 p 值": "0.5114",
+                "Holm 校正 p / 结论": "p_holm = 1.0000"
+              },
+              {
+                "检验项目 / 对比": "[McNemar] Exp 7 vs Exp 3 (Few-Shot)",
+                "N": "100",
+                "差异 / Excess ρ": "+0.0% (7胜/7负)",
+                "原始 p 值": "1.0000",
+                "Holm 校正 p / 结论": "p_holm = 1.0000"
+              },
+              {
+                "检验项目 / 对比": "[McNemar] Exp 9 vs Exp 3 (Agentic)",
+                "N": "100",
+                "差异 / Excess ρ": "-5.0% (11胜/16负)",
+                "原始 p 值": "0.4421",
+                "Holm 校正 p / 结论": "p_holm = 1.0000"
+              },
+              {
+                "检验项目 / 对比": "[Shuffled-ID] exp3_vat → Self-Sympathy",
+                "N": "99",
+                "差异 / Excess ρ": "obs ρ=0.094, excess=-0.037",
+                "原始 p 值": "0.8061",
+                "Holm 校正 p / 结论": "未达显著"
+              },
+              {
+                "检验项目 / 对比": "[Shuffled-ID] exp3_vat → Self-Inspired",
+                "N": "99",
+                "差异 / Excess ρ": "obs ρ=0.551, excess=+0.124",
+                "原始 p 值": "0.0093",
+                "Holm 校正 p / 结论": "显著超越条件置换基线"
+              },
+              {
+                "检验项目 / 对比": "[Shuffled-ID] exp3_vat → ObsAV-Sympathy",
+                "N": "98",
+                "差异 / Excess ρ": "obs ρ=0.101, excess=-0.041",
+                "原始 p 值": "0.7914",
+                "Holm 校正 p / 结论": "未达显著"
+              },
+              {
+                "检验项目 / 对比": "[Shuffled-ID] exp3_vat → ObsAV-Inspiration",
+                "N": "99",
+                "差异 / Excess ρ": "obs ρ=0.693, excess=+0.165",
+                "原始 p 值": "0.0003",
+                "Holm 校正 p / 结论": "显著超越条件置换基线"
+              },
+              {
+                "检验项目 / 对比": "[Shuffled-ID] exp4_vat_physio → Self-Sympathy",
+                "N": "99",
+                "差异 / Excess ρ": "obs ρ=0.291, excess=-0.008",
+                "原始 p 值": "0.5695",
+                "Holm 校正 p / 结论": "未达显著"
+              },
+              {
+                "检验项目 / 对比": "[Shuffled-ID] exp4_vat_physio → Self-Inspired",
+                "N": "99",
+                "差异 / Excess ρ": "obs ρ=0.573, excess=+0.118",
+                "原始 p 值": "0.0163",
+                "Holm 校正 p / 结论": "显著超越条件置换基线"
+              },
+              {
+                "检验项目 / 对比": "[Shuffled-ID] exp4_vat_physio → ObsAV-Sympathy",
+                "N": "98",
+                "差异 / Excess ρ": "obs ρ=0.407, excess=+0.095",
+                "原始 p 值": "0.0273",
+                "Holm 校正 p / 结论": "显著超越条件置换基线"
+              },
+              {
+                "检验项目 / 对比": "[Shuffled-ID] exp4_vat_physio → ObsAV-Inspiration",
+                "N": "99",
+                "差异 / Excess ρ": "obs ρ=0.657, excess=+0.100",
+                "原始 p 值": "0.0097",
+                "Holm 校正 p / 结论": "显著超越条件置换基线"
+              }
+            ]
+          },
+          "part3": {
+            "title": "效度防线汇总与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png",
+            "apaSentence": "Exact McNemar tests confirmed that multimodal expansion from Vision to V+A+T yielded +19.0% accuracy (28 improved vs. 9 worsened, p = .0026, p_Holm = .0208), and adding verbalized physiological cues (Exp 4 vs. Exp 3) improved accuracy by +9.0% (12 vs. 3, p = .0352). Within-condition shuffled-identity permutation tests confirmed significant excess alignment with human observers for both exp4_vat_physio Sympathy (excess ρ = +.095, p = .0273) and Inspiration (excess ρ = +.100, p = .0097)."
+          }
+        }
+      },
+      "stats_hierarchical_reg": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "📶 研究1 · ASR 语义捷径正则化 R² 增量层次回归审计",
+        "collapsed": false,
+        "_ts": 1798418825174,
+        "result": {
+          "ok": true,
+          "methodKey": "hierarchical_reg",
+          "title": "📶 层次回归与正则化 R² 增量审计（study1_asr_regularized_r2_audit.csv）",
+          "librarySource": "psychai.statistics.stats_analyzers.HierarchicalRegAnalyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study1_asr_regularized_r2_audit.csv",
+            "block1": "Experimental Condition Only",
+            "block2": "Condition + TF-IDF RidgeCV / SVD(5, 10)",
+            "dv": "Self_Sympathy, Self_Inspiration"
+          },
+          "part1": {
+            "title": "Block 1（仅实验条件）vs Block 2（加入 ASR TF-IDF 文本特征）增量解释力审计",
+            "summary": "检验语音逐字稿（ASR）文本是否对被试自评构念提供超越实验诱导条件的真实个体增量解释力（ΔR² ≈ 0，证伪纯文本捷径解释个体体验的假设）。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png"
+          },
+          "part2": {
+            "title": "层次回归正则化 R² 增量审计结果表（N = 99）",
+            "columns": [
+              "ASR 范围",
+              "目标因变量",
+              "Block 1 R² (仅条件)",
+              "Block 2 R² (+TF-IDF RidgeCV)",
+              "ΔR² (RidgeCV)",
+              "ΔR² (SVD-5)"
+            ],
+            "rows": [
+              {
+                "ASR 范围": "text_step25",
+                "目标因变量": "Self_Sympathy",
+                "Block 1 R² (仅条件)": "0.7220",
+                "Block 2 R² (+TF-IDF RidgeCV)": "0.7073",
+                "ΔR² (RidgeCV)": "-0.0147",
+                "ΔR² (SVD-5)": "-0.0165"
+              },
+              {
+                "ASR 范围": "text_step25",
+                "目标因变量": "Self_Inspiration",
+                "Block 1 R² (仅条件)": "0.4361",
+                "Block 2 R² (+TF-IDF RidgeCV)": "0.4609",
+                "ΔR² (RidgeCV)": "+0.0248",
+                "ΔR² (SVD-5)": "-0.0067"
+              },
+              {
+                "ASR 范围": "text_all_steps",
+                "目标因变量": "Self_Sympathy",
+                "Block 1 R² (仅条件)": "0.7220",
+                "Block 2 R² (+TF-IDF RidgeCV)": "0.7182",
+                "ΔR² (RidgeCV)": "-0.0037",
+                "ΔR² (SVD-5)": "+0.0048"
+              },
+              {
+                "ASR 范围": "text_all_steps",
+                "目标因变量": "Self_Inspiration",
+                "Block 1 R² (仅条件)": "0.4361",
+                "Block 2 R² (+TF-IDF RidgeCV)": "0.4162",
+                "ΔR² (RidgeCV)": "-0.0199",
+                "ΔR² (SVD-5)": "+0.0230"
+              }
+            ]
+          },
+          "part3": {
+            "title": "ASR 语义捷径审计图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png",
+            "apaSentence": "Hierarchical regularized regression (N = 99) showed that experimental condition alone explained R² = .7220 of Self-Sympathy and R² = .4361 of Self-Inspiration; adding Whisper ASR TF-IDF features via RidgeCV yielded negligible incremental variance (ΔR² = −.0147 to +.0248), ruling out lexical shortcuts as the driver of within-condition affective tracking."
+          }
+        }
+      },
+      "stats_anova_lmm__2": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "📊 研究3-4 · 跨三语料库发言人聚类 10k Bootstrap 与 Brier/ECE 校准检验",
+        "collapsed": false,
+        "_ts": 1798418825175,
+        "result": {
+          "ok": true,
+          "methodKey": "anova_lmm",
+          "title": "📊 发言人聚类 10,000 次 Bootstrap 与校准误差检验（study4_brier_ece_10k_bootstrap.csv）",
+          "librarySource": "psychai.statistics.stats_analyzers.AnovaLmmAnalyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study4_brier_ece_10k_bootstrap.csv + data/study3b_mu3d_speaker_clustered_ci.csv",
+            "clusters": "RLTD (44), MU3D (80 speakers), CH-SIMS-v2 (91 clips)",
+            "robustness": [
+              "10,000-iteration speaker-clustered bootstrap"
+            ]
+          },
+          "part1": {
+            "title": "三大细微情绪语料库（RLTD / MU3D / CH-SIMS-v2）零样本 vs 冻结表征探针显著性检验",
+            "summary": "采用 10,000 次按发言人/样本簇重抽样的 Cluster Bootstrap，同步比较 Accuracy、AUROC、Brier Score 与 ECE 校准误差的统计显著改善。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure13_Study3_Unified_3Corpora.png"
+          },
+          "part2": {
+            "title": "Study 4 跨三语料库 10k Cluster-Bootstrap 性能与校准对比表",
+            "columns": [
+              "语料库 (N / 簇)",
+              "表征",
+              "Zero-Shot AUC → Probe AUC",
+              "ΔAUC (95% CI, p)",
+              "Brier 变化 (p)",
+              "Zero-Shot Acc → Probe Acc"
+            ],
+            "rows": [
+              {
+                "语料库 (N / 簇)": "RLTD (108 / 44簇)",
+                "表征": "H_eos",
+                "Zero-Shot AUC → Probe AUC": "0.671 → 0.756",
+                "ΔAUC (95% CI, p)": "+0.085 [-0.072, 0.308], p=0.2838",
+                "Brier 变化 (p)": "-0.0379 (p=0.4729)",
+                "Zero-Shot Acc → Probe Acc": "57.4% → 63.9%"
+              },
+              {
+                "语料库 (N / 簇)": "RLTD (108 / 44簇)",
+                "表征": "H_mean",
+                "Zero-Shot AUC → Probe AUC": "0.671 → 0.611",
+                "ΔAUC (95% CI, p)": "-0.059 [-0.273, 0.259], p=0.8679",
+                "Brier 变化 (p)": "+0.0279 (p=0.8267)",
+                "Zero-Shot Acc → Probe Acc": "57.4% → 51.8%"
+              },
+              {
+                "语料库 (N / 簇)": "MU3D (320 / 80簇)",
+                "表征": "H_eos",
+                "Zero-Shot AUC → Probe AUC": "0.488 → 0.652",
+                "ΔAUC (95% CI, p)": "+0.164 [0.099, 0.230], p=0.0002",
+                "Brier 变化 (p)": "-0.0645 (p=0.0002)",
+                "Zero-Shot Acc → Probe Acc": "53.1% → 59.4%"
+              },
+              {
+                "语料库 (N / 簇)": "MU3D (320 / 80簇)",
+                "表征": "H_mean",
+                "Zero-Shot AUC → Probe AUC": "0.488 → 0.701",
+                "ΔAUC (95% CI, p)": "+0.213 [0.148, 0.281], p=0.0002",
+                "Brier 变化 (p)": "-0.0812 (p=0.0002)",
+                "Zero-Shot Acc → Probe Acc": "53.1% → 64.1%"
+              },
+              {
+                "语料库 (N / 簇)": "CH-SIMS-v2 (208 / 91簇)",
+                "表征": "H_eos",
+                "Zero-Shot AUC → Probe AUC": "0.799 → 0.864",
+                "ΔAUC (95% CI, p)": "+0.065 [0.020, 0.108], p=0.0048",
+                "Brier 变化 (p)": "-0.0221 (p=0.1148)",
+                "Zero-Shot Acc → Probe Acc": "78.8% → 79.8%"
+              },
+              {
+                "语料库 (N / 簇)": "CH-SIMS-v2 (208 / 91簇)",
+                "表征": "H_mean",
+                "Zero-Shot AUC → Probe AUC": "0.799 → 0.791",
+                "ΔAUC (95% CI, p)": "-0.008 [-0.076, 0.057], p=0.7851",
+                "Brier 变化 (p)": "+0.0199 (p=0.2904)",
+                "Zero-Shot Acc → Probe Acc": "78.8% → 71.2%"
+              }
+            ]
+          },
+          "part3": {
+            "title": "三语料库统一对比图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure13_Study3_Unified_3Corpora.png",
+            "apaSentence": "Speaker-clustered 10,000-iteration bootstrap tests demonstrated that frozen Qwen2.5-Omni-7B representation probing significantly improved discrimination and probability calibration over zero-shot prompting on MU3D (H_mean: ΔAUC = +0.213, 95% CI [0.148, 0.281], p = .0002; ΔBrier = −0.081, p = .0002; Acc 53.1% → 64.1%, p = .0004) and CH-SIMS-v2 (H_eos: ΔAUC = +0.065, 95% CI [0.020, 0.108], p = .0048; Acc 78.9% → 79.8%)."
+          }
+        }
+      },
+      "ml_rf_model": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "🤖 研究1 · 传统多模态随机森林基线（Exp 10–13：视觉/语音/生理/融合）",
+        "collapsed": false,
+        "_ts": 1798418825176,
+        "result": {
+          "ok": true,
+          "methodKey": "rf_model",
+          "paradigm": "supervised",
+          "runMode": "full",
+          "taskType": "classification",
+          "title": "🤖 Random Forest 随机森林（Study 1 四分类传统 ML 基线 · study1_significance_frozen.csv）",
+          "librarySource": "psychai.machine_learning.ml_analyzers.RandomForestAnalyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study1_significance_frozen.csv",
+            "target": "exp_condition (ELVT / SYMP / INSP / CTRL)",
+            "features": "OpenFace FACS AU + openSMILE eGeMAPS + Thermal/rPPG Physio",
+            "cv": "Stratified Cross-Validation + 10k Permutation"
+          },
+          "part1": {
+            "title": "Study 1 传统随机森林（Exp 10–13）与 MLLM 性能对照图",
+            "summary": "小样本心理学习瓶颈（Psych-SSL）实证基线：在 N ≈ 100 样本下，传统监督式随机森林即使融合视觉、语音与生理特征（Exp 13），四分类准确率仅达 39.8%（κ = 0.195），远低于预训练多模态大模型。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure2_Study1_vs_Study2_Replication.png"
+          },
+          "part2": {
+            "title": "Study 1 传统随机森林（Exp 10–13）冻结实算性能表",
+            "columns": [
+              "实验配置",
+              "N",
+              "4-Class Acc (95% CI)",
+              "Macro-F1",
+              "Cohen's κ",
+              "p_FDR"
+            ],
+            "rows": [
+              {
+                "实验配置": "Exp 10 · ML Baseline: Vision Only (RF)",
+                "N": "101",
+                "4-Class Acc (95% CI)": "29.7% [20.8%, 38.6%]",
+                "Macro-F1": "0.288",
+                "Cohen's κ": "0.059",
+                "p_FDR": "0.1796"
+              },
+              {
+                "实验配置": "Exp 11 · ML Baseline: Audio Only (RF)",
+                "N": "103",
+                "4-Class Acc (95% CI)": "35.9% [27.2%, 45.6%]",
+                "Macro-F1": "0.360",
+                "Cohen's κ": "0.143",
+                "p_FDR": "0.0149"
+              },
+              {
+                "实验配置": "Exp 12 · ML Baseline: Physio Only (RF)",
+                "N": "103",
+                "4-Class Acc (95% CI)": "34.9% [26.2%, 44.7%]",
+                "Macro-F1": "0.344",
+                "Cohen's κ": "0.131",
+                "p_FDR": "0.0208"
+              },
+              {
+                "实验配置": "Exp 13 · ML Baseline: Multimodal Fusion (RF)",
+                "N": "103",
+                "4-Class Acc (95% CI)": "39.8% [30.1%, 49.5%]",
+                "Macro-F1": "0.392",
+                "Cohen's κ": "0.195",
+                "p_FDR": "0.0010"
+              },
+              {
+                "实验配置": "Exp 14",
+                "N": "100",
+                "4-Class Acc (95% CI)": "31.0% [22.0%, 41.0%]",
+                "Macro-F1": "0.303",
+                "Cohen's κ": "0.074",
+                "p_FDR": "0.1495"
+              },
+              {
+                "实验配置": "Exp 15",
+                "N": "100",
+                "4-Class Acc (95% CI)": "73.0% [64.0%, 82.0%]",
+                "Macro-F1": "0.701",
+                "Cohen's κ": "0.638",
+                "p_FDR": "0.0002"
+              },
+              {
+                "实验配置": "Exp 16",
+                "N": "100",
+                "4-Class Acc (95% CI)": "49.0% [39.0%, 59.0%]",
+                "Macro-F1": "0.488",
+                "Cohen's κ": "0.320",
+                "p_FDR": "0.0002"
+              }
+            ]
+          },
+          "part3": {
+            "title": "传统 ML vs MLLM 性能鸿沟图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure2_Study1_vs_Study2_Replication.png",
+            "apaSentence": "Conventional supervised Random Forest pipelines exhibited pronounced small-sample bottlenecks on the 4-class moral emotion task (N = 101–103): Vision-only achieved 29.7% accuracy (κ = 0.059, p_FDR = .1796), Audio-only 35.9% (κ = 0.143), Physio-only 35.0% (κ = 0.131), and full Multimodal Fusion peaked at only 39.8% (Macro-F1 = 0.392, κ = 0.195, p_FDR = .0010)."
+          }
+        }
+      },
+      "ml_logreg_l2": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "🤖 研究1 · Whisper ASR TF-IDF + L2 LogReg 剧情关键词遮罩审计",
+        "collapsed": false,
+        "_ts": 1798418825177,
+        "result": {
+          "ok": true,
+          "methodKey": "logreg_l2",
+          "paradigm": "supervised",
+          "runMode": "full",
+          "taskType": "classification",
+          "title": "🤖 L2 Logistic Regression 罗吉斯回归（ASR 语义捷径遮罩审计 · study1_asr_redaction_audit.csv）",
+          "librarySource": "psychai.machine_learning.ml_analyzers.LogRegL2Analyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study1_asr_redaction_audit.csv",
+            "target": "exp_condition (4-class)",
+            "features": "Whisper ASR TF-IDF (Raw vs Plot-Redacted)",
+            "cv": "Stratified 5-Fold CV"
+          },
+          "part1": {
+            "title": "原始 ASR 逐字稿 vs 遮罩影片剧情关键词后 5-Fold L2 LogReg 对比",
+            "summary": "审稿防线：使用 TF-IDF + L2 Logistic Regression 量化影片剧情词对四分类准确率的贡献；遮罩剧情词后纯文本分类准确率由 81.0% 大幅下降至 61.0%（−20.0%），证明纯语义捷径存在并凸显多模态非语义线索的不可替代性。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png"
+          },
+          "part2": {
+            "title": "Study 1 ASR 剧情遮罩前后 5-Fold L2 LogReg 审计结果表",
+            "columns": [
+              "文本范围",
+              "版本",
+              "N",
+              "5-Fold Accuracy",
+              "Macro-F1",
+              "Cohen's κ"
+            ],
+            "rows": [
+              {
+                "文本范围": "text_step25",
+                "版本": "raw_asr",
+                "N": "100",
+                "5-Fold Accuracy": "75.0%",
+                "Macro-F1": "0.7470",
+                "Cohen's κ": "0.6646"
+              },
+              {
+                "文本范围": "text_step25",
+                "版本": "plot_redacted_asr",
+                "N": "100",
+                "5-Fold Accuracy": "65.0%",
+                "Macro-F1": "0.6348",
+                "Cohen's κ": "0.5282"
+              },
+              {
+                "文本范围": "text_all_steps",
+                "版本": "raw_asr",
+                "N": "100",
+                "5-Fold Accuracy": "81.0%",
+                "Macro-F1": "0.8036",
+                "Cohen's κ": "0.7446"
+              },
+              {
+                "文本范围": "text_all_steps",
+                "版本": "plot_redacted_asr",
+                "N": "100",
+                "5-Fold Accuracy": "61.0%",
+                "Macro-F1": "0.6003",
+                "Cohen's κ": "0.4725"
+              }
+            ]
+          },
+          "part3": {
+            "title": "语义捷径审计对比图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png",
+            "apaSentence": "A 5-fold TF-IDF + L2 Logistic Regression audit (N = 100) showed that redacting film-plot keywords reduced text-only condition classification from 75.0% to 65.0% on Step-25 transcripts (κ: 0.665 → 0.528) and from 81.0% to 61.0% on full transcripts (κ: 0.745 → 0.473), confirming substantial lexical shortcutting in raw ASR transcripts."
+          }
+        }
+      },
+      "ml_logreg_l2__2": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "🤖 研究3A/3B · RLTD 法庭谎言 & MU3D 2×2 欺骗监督式 ML 基线",
+        "collapsed": false,
+        "_ts": 1798418825178,
+        "result": {
+          "ok": true,
+          "methodKey": "logreg_l2",
+          "paradigm": "supervised",
+          "runMode": "full",
+          "taskType": "classification",
+          "title": "🤖 L2 Logistic Regression & RF（RLTD + MU3D 监督式欺骗检测基线）",
+          "librarySource": "psychai.machine_learning.ml_analyzers.LogRegL2Analyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study3a_rltd_ml_baselines.csv + data/mu3d_planC_supervised_probe.csv",
+            "target": "Veracity (Truth vs. Lie)",
+            "features": "Acoustic-Linguistic (Raw / Within-Speaker Z) + Qwen2.5 Multimodal Embeddings"
+          },
+          "part1": {
+            "title": "MU3D 2×2 欺骗检测机制与传统 ML / 个体内标准化 / 嵌入融合对比图",
+            "summary": "在 RLTD（N = 108）与 MU3D（N = 320，80 位发言人）上对比传统监督式 L2 LogReg/RF 与个体内标准化（Within-Speaker Z）及多模态嵌入特征的性能边界。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure7_Study3B_MU3D_Mechanism_and_Results.png"
+          },
+          "part2": {
+            "title": "Study 3A (RLTD) 与 Study 3B (MU3D) 监督式 ML 基线汇总表",
+            "columns": [
+              "语料库",
+              "模型 / 特征配置",
+              "N",
+              "Accuracy",
+              "AUROC",
+              "F1 / p_binom"
+            ],
+            "rows": [
+              {
+                "语料库": "RLTD (Study 3A)",
+                "模型 / 特征配置": "RLTD_ML_AV(LogReg)",
+                "N": "108",
+                "Accuracy": "76.8%",
+                "AUROC": "0.8350",
+                "F1 / p_binom": "F1 = 0.7685"
+              },
+              {
+                "语料库": "RLTD (Study 3A)",
+                "模型 / 特征配置": "RLTD_ML_Text(LogReg)",
+                "N": "108",
+                "Accuracy": "65.7%",
+                "AUROC": "0.6714",
+                "F1 / p_binom": "F1 = 0.6550"
+              },
+              {
+                "语料库": "RLTD (Study 3A)",
+                "模型 / 特征配置": "RLTD_ML_AV+Text(LogReg)",
+                "N": "108",
+                "Accuracy": "76.8%",
+                "AUROC": "0.8508",
+                "F1 / p_binom": "F1 = 0.7685"
+              },
+              {
+                "语料库": "RLTD (Study 3A)",
+                "模型 / 特征配置": "RLTD_ML_AV+Text(RF)",
+                "N": "108",
+                "Accuracy": "74.1%",
+                "AUROC": "0.8528",
+                "F1 / p_binom": "F1 = 0.7407"
+              },
+              {
+                "语料库": "MU3D (Study 3B)",
+                "模型 / 特征配置": "C1a_AcousticLing_Raw",
+                "N": "320",
+                "Accuracy": "55.6% [51.5%, 59.7%]",
+                "AUROC": "0.5688",
+                "F1 / p_binom": "p = 0.0251"
+              },
+              {
+                "语料库": "MU3D (Study 3B)",
+                "模型 / 特征配置": "C1b_AcousticLing_WithinSpkZ",
+                "N": "320",
+                "Accuracy": "58.8% [53.4%, 64.1%]",
+                "AUROC": "0.5962",
+                "F1 / p_binom": "p = 0.0010"
+              },
+              {
+                "语料库": "MU3D (Study 3B)",
+                "模型 / 特征配置": "C2_Qwen25_Multimodal_Emb",
+                "N": "320",
+                "Accuracy": "57.5% [53.2%, 61.6%]",
+                "AUROC": "0.6538",
+                "F1 / p_binom": "p = 0.0043"
+              },
+              {
+                "语料库": "MU3D (Study 3B)",
+                "模型 / 特征配置": "C3_Fused_QwenEmb_Plus_WithinSpkZ",
+                "N": "320",
+                "Accuracy": "58.1% [53.8%, 62.2%]",
+                "AUROC": "0.6533",
+                "F1 / p_binom": "p = 0.0021"
+              }
+            ]
+          },
+          "part3": {
+            "title": "MU3D 欺骗检测机制图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure7_Study3B_MU3D_Mechanism_and_Results.png",
+            "apaSentence": "On RLTD courtroom deception (N = 108), supervised AV+Text L2 Logistic Regression reached 76.9% accuracy (AUC = 0.851) and Random Forest achieved 74.1% (AUC = 0.853). On MU3D controlled 2×2 deception (N = 320, 80 speakers), within-speaker standardized acoustic-linguistic features improved accuracy from 55.6% (AUC = 0.569) to 58.8% (AUC = 0.596, p = .0010), while Qwen2.5 multimodal embeddings raised AUROC to 0.654 (p = .0043)."
+          }
+        }
+      },
+      "ml_logreg_l2__3": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "🤖 研究3C · CH-SIMS-v2 细微情感 BERT-base-Chinese + L2 小样本学习曲线",
+        "collapsed": false,
+        "_ts": 1798418825179,
+        "result": {
+          "ok": true,
+          "methodKey": "logreg_l2",
+          "paradigm": "supervised",
+          "runMode": "full",
+          "taskType": "classification",
+          "title": "🤖 BERT-base-Chinese + L2 LogReg（CH-SIMS-v2 小样本学习曲线 · study3c_chsimsv2_bert_baseline.csv）",
+          "librarySource": "psychai.machine_learning.ml_analyzers.LogRegL2Analyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study3c_chsimsv2_bert_baseline.csv",
+            "target": "Subtle / Modality-Incongruent Affect Polarity (N = 209)",
+            "sample_budgets": "n_train = 50, 100, 200, 700, 2404"
+          },
+          "part1": {
+            "title": "Study 3C CH-SIMS-v2 细微/跨模态不一致情感子集学习曲线对比",
+            "summary": "检验强监督文本基线（BERT-base-Chinese + L2 LogReg）在不同训练样本量（n = 50 至全量 2,404）下的天花板：即使使用 2,404 条全量标注数据，在模态不一致细微情感子集上最高仅达 63.6%，而零样本多模态 Qwen2.5-Omni-7B 直接达到 78.5%！",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure4_Study3_Subtle_Generalization.png"
+          },
+          "part2": {
+            "title": "BERT-base-Chinese + L2 LogReg 小样本学习曲线实算表",
+            "columns": [
+              "基线模型",
+              "训练样本量 (n_train)",
+              "细微子集 Acc (Mean ± SD)",
+              "细微子集 Macro-F1",
+              "全测试集 Acc (N=911)"
+            ],
+            "rows": [
+              {
+                "基线模型": "bert-base-chinese + LogReg",
+                "训练样本量 (n_train)": "50",
+                "细微子集 Acc (Mean ± SD)": "59.7% ± 4.1%",
+                "细微子集 Macro-F1": "0.5951",
+                "全测试集 Acc (N=911)": "69.7%"
+              },
+              {
+                "基线模型": "bert-base-chinese + LogReg",
+                "训练样本量 (n_train)": "100",
+                "细微子集 Acc (Mean ± SD)": "63.3% ± 2.8%",
+                "细微子集 Macro-F1": "0.6315",
+                "全测试集 Acc (N=911)": "72.9%"
+              },
+              {
+                "基线模型": "bert-base-chinese + LogReg",
+                "训练样本量 (n_train)": "200",
+                "细微子集 Acc (Mean ± SD)": "64.0% ± 2.4%",
+                "细微子集 Macro-F1": "0.6391",
+                "全测试集 Acc (N=911)": "74.9%"
+              },
+              {
+                "基线模型": "bert-base-chinese + LogReg",
+                "训练样本量 (n_train)": "700",
+                "细微子集 Acc (Mean ± SD)": "63.6% ± 2.7%",
+                "细微子集 Macro-F1": "0.6346",
+                "全测试集 Acc (N=911)": "75.4%"
+              },
+              {
+                "基线模型": "bert-base-chinese + LogReg",
+                "训练样本量 (n_train)": "2404",
+                "细微子集 Acc (Mean ± SD)": "63.6% ± 0.0%",
+                "细微子集 Macro-F1": "0.6362",
+                "全测试集 Acc (N=911)": "76.8%"
+              }
+            ]
+          },
+          "part3": {
+            "title": "跨数据集细微情感泛化图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure4_Study3_Subtle_Generalization.png",
+            "apaSentence": "On the modality-incongruent subtle affect subset of CH-SIMS-v2 (N = 209), supervised bert-base-chinese + L2 Logistic Regression plateaued at 59.7% (n_train = 50), 63.3% (n_train = 100), 64.0% (n_train = 200), and 63.6% even with all 2,404 training examples—underscoring why text-only supervised models fail when verbal and nonverbal channels diverge."
+          }
+        }
+      },
+      "ml_ridge_lasso": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "🤖 研究3-4 · 冻结 MLLM 隐藏表征线性探针（H_eos / H_mean + L2 / PCA32）",
+        "collapsed": false,
+        "_ts": 1798418825180,
+        "result": {
+          "ok": true,
+          "methodKey": "ridge_lasso",
+          "paradigm": "supervised",
+          "runMode": "full",
+          "taskType": "regression",
+          "title": "🤖 L2 Linear / Ridge 冻结表征探针（三语料库统一验证 · study4_unified_3corpus_summary.csv）",
+          "librarySource": "psychai.machine_learning.ml_analyzers.RidgeLassoAnalyzer (Precomputed V4 Frozen Table)",
+          "usedVariables": {
+            "table": "data/study4_unified_3corpus_summary.csv + data/study4_chsimsv2_continuous_10k_bootstrap.csv",
+            "representations": "H_eos (End-of-Sequence) vs H_mean (Mean-Pooled Hidden States)",
+            "heads": "L2_Linear_C0.01 & PCA32_L2_C0.1"
+          },
+          "part1": {
+            "title": "Study 4 跨三语料库冻结 MLLM 表征探针技术架构与结果总览",
+            "summary": "无需微调大模型权重：直接提取 Qwen2.5-Omni-7B 冻结隐藏状态（H_eos 与 H_mean）并训练轻量级 L2 正则化线性探针，在 RLTD、MU3D（+22.8% AUC）与 CH-SIMS-v2（连续 r = 0.630）上均实现稳健增益。",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure14_Study4_Technical_Architecture.png"
+          },
+          "part2": {
+            "title": "三语料库冻结表征探针（L2 Linear / PCA32）汇总表",
+            "columns": [
+              "语料库 (N)",
+              "表征 / 探针头",
+              "Zero-Shot Acc",
+              "Probe Acc (95% CI)",
+              "Probe AUC (ΔAUC)",
+              "p_ΔAUC"
+            ],
+            "rows": [
+              {
+                "语料库 (N)": "RLTD (N=108)",
+                "表征 / 探针头": "H_eos · L2_Linear_C0.01",
+                "Zero-Shot Acc": "57.4%",
+                "Probe Acc (95% CI)": "63.9% [49.6%, 79.2%]",
+                "Probe AUC (ΔAUC)": "0.756 (+0.108)",
+                "p_ΔAUC": "0.2880"
+              },
+              {
+                "语料库 (N)": "RLTD (N=108)",
+                "表征 / 探针头": "H_eos · PCA32_L2_C0.1",
+                "Zero-Shot Acc": "57.4%",
+                "Probe Acc (95% CI)": "62.0% [47.1%, 77.5%]",
+                "Probe AUC (ΔAUC)": "0.740 (+0.095)",
+                "p_ΔAUC": "0.3867"
+              },
+              {
+                "语料库 (N)": "RLTD (N=108)",
+                "表征 / 探针头": "H_mean · L2_Linear_C0.01",
+                "Zero-Shot Acc": "57.4%",
+                "Probe Acc (95% CI)": "51.8% [35.1%, 74.1%]",
+                "Probe AUC (ΔAUC)": "0.611 (-0.019)",
+                "p_ΔAUC": "0.8800"
+              },
+              {
+                "语料库 (N)": "RLTD (N=108)",
+                "表征 / 探针头": "H_mean · PCA32_L2_C0.1",
+                "Zero-Shot Acc": "57.4%",
+                "Probe Acc (95% CI)": "55.6% [37.4%, 77.6%]",
+                "Probe AUC (ΔAUC)": "0.632 (+0.001)",
+                "p_ΔAUC": "0.9347"
+              },
+              {
+                "语料库 (N)": "MU3D (N=320)",
+                "表征 / 探针头": "H_eos · L2_Linear_C0.01",
+                "Zero-Shot Acc": "53.1%",
+                "Probe Acc (95% CI)": "60.0% [54.8%, 65.2%]",
+                "Probe AUC (ΔAUC)": "0.640 (+0.161)",
+                "p_ΔAUC": "0.0000"
+              },
+              {
+                "语料库 (N)": "MU3D (N=320)",
+                "表征 / 探针头": "H_eos · PCA32_L2_C0.1",
+                "Zero-Shot Acc": "53.1%",
+                "Probe Acc (95% CI)": "59.7% [54.5%, 64.5%]",
+                "Probe AUC (ΔAUC)": "0.627 (+0.147)",
+                "p_ΔAUC": "0.0000"
+              },
+              {
+                "语料库 (N)": "MU3D (N=320)",
+                "表征 / 探针头": "H_mean · L2_Linear_C0.01",
+                "Zero-Shot Acc": "53.1%",
+                "Probe Acc (95% CI)": "62.5% [58.0%, 67.2%]",
+                "Probe AUC (ΔAUC)": "0.707 (+0.228)",
+                "p_ΔAUC": "0.0000"
+              },
+              {
+                "语料库 (N)": "MU3D (N=320)",
+                "表征 / 探针头": "H_mean · PCA32_L2_C0.1",
+                "Zero-Shot Acc": "53.1%",
+                "Probe Acc (95% CI)": "56.6% [52.5%, 60.4%]",
+                "Probe AUC (ΔAUC)": "0.627 (+0.148)",
+                "p_ΔAUC": "0.0000"
+              },
+              {
+                "语料库 (N)": "CH-SIMS-v2 (N=208)",
+                "表征 / 探针头": "H_eos · L2_Linear_C0.01",
+                "Zero-Shot Acc": "78.8%",
+                "Probe Acc (95% CI)": "79.8% [73.3%, 86.3%]",
+                "Probe AUC (ΔAUC)": "0.864 (+0.065)",
+                "p_ΔAUC": "0.0067"
+              },
+              {
+                "语料库 (N)": "CH-SIMS-v2 (N=208)",
+                "表征 / 探针头": "H_eos · PCA32_L2_C0.1",
+                "Zero-Shot Acc": "78.8%",
+                "Probe Acc (95% CI)": "76.4% [70.0%, 82.8%]",
+                "Probe AUC (ΔAUC)": "0.852 (+0.053)",
+                "p_ΔAUC": "0.0313"
+              },
+              {
+                "语料库 (N)": "CH-SIMS-v2 (N=208)",
+                "表征 / 探针头": "H_mean · L2_Linear_C0.01",
+                "Zero-Shot Acc": "78.8%",
+                "Probe Acc (95% CI)": "71.2% [64.8%, 77.3%]",
+                "Probe AUC (ΔAUC)": "0.791 (-0.009)",
+                "p_ΔAUC": "0.7800"
+              },
+              {
+                "语料库 (N)": "CH-SIMS-v2 (N=208)",
+                "表征 / 探针头": "H_mean · PCA32_L2_C0.1",
+                "Zero-Shot Acc": "78.8%",
+                "Probe Acc (95% CI)": "69.7% [63.4%, 77.2%]",
+                "Probe AUC (ΔAUC)": "0.766 (-0.032)",
+                "p_ΔAUC": "0.3940"
+              }
+            ]
+          },
+          "part3": {
+            "title": "三语料库跨语料表征探针结果图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure15_Study4_CrossCorpus_Results.png",
+            "apaSentence": "Lightweight L2 linear probing on frozen Qwen2.5-Omni-7B hidden states achieved consistent cross-corpus improvements: RLTD H_eos reached AUC = 0.756 (Acc = 63.9%); MU3D H_mean reached AUC = 0.707 (ΔAUC = +0.228, p < .0001; Acc = 62.5%, McNemar p = .0184); and CH-SIMS-v2 H_eos reached AUC = 0.864 (Acc = 79.8%) with continuous valence correlation rising from r = .568 to r = .630 (RMSE 0.630 → 0.500, p < .001)."
+          }
+        }
+      },
+      "llm_zero_shot": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "✨ 研究1 · Gemini 2.5 Flash 模态渐进基准（Exp 1–4：V → V+A → V+A+T → +Physio）",
+        "collapsed": false,
+        "_ts": 1798418825181,
+        "result": {
+          "ok": true,
+          "strategyKey": "zero_shot",
+          "title": "✨ 大模型零样本模态渐进：Gemini 2.5 Flash（Study 1 · Exp 1–4）",
+          "librarySource": "psychai.llm.llm_analyzers.ZeroShotLlmAnalyzer (Precomputed V4 Frozen Results)",
+          "usedVariables": {
+            "model": "Gemini 2.5 Flash (gemini-2.5-flash · Proprietary API)",
+            "modalities": [
+              "vision (native)",
+              "audio (native)",
+              "text (native)",
+              "thermal+rPPG (verbalized text)"
+            ],
+            "table": "data/study1_significance_frozen.csv"
+          },
+          "part1": {
+            "title": "模态路由策略与 Study 1 原始零样本提示词（Prompt Preview）",
+            "summary": "目标模型：Gemini 2.5 Flash（原生支持视频、音频与文本；热成像与 rPPG 生理信号经单模态特征提取后以自然语言摘要注入 Prompt）。以下为研究 1 实际使用的零样本提示词模板：",
+            "promptPreview": "[Exp 2 Non-Semantic Constraint]\nAnalyze the primary participant using ONLY visual behavior and non-semantic vocal/acoustic features (tone, pitch, intensity, rhythm). You must NOT analyze or use the semantic content of the speech.\n\n[Main Scoring Prompt (Exp 1–4)]\nA numeric score is required for each dimension in all cases.\nEmotional Dimensions: Sympathy, Inspiration\n=== Extra Information ===\n[Participant 1 Verbalized Physiological Summary]\nThermal imaging analysis result: The temperature at facial landmark 0 increases from the beginning to the end of the recording. This landmark lies on the general facial surface. Temperature changes may reflect overall emotional engagement or autonomic activation.；The temperature at facial landmark 1 increases from the beginning to the end of the recording. This landmark lies on the general facial surface. Temperature changes may reflect overall emotional engagement or autonomic activation.；The temperature at facial landmark 2 increases from the beginning to the end of the recording. This landm\n=== Scoring Rules (Mandatory) ===\n* Assign an integer score from 1 to 10 for each dimension.\n* You must output a score for both sympathy and inspiration in every case.\n* Sympathy = other-oriented prosocial concern/compassion for someone in distress or hardship (NOT mere positive engagement).\n* Inspiration = feeling uplifted, admired, or motivated by exceptional moral or personal achievement.\n* If emotional cues for a dimension are weak, ambiguous, or absent, assign a low score (1-3).\n=== Output Format (Strict) ===\n(sympathy, inspiration) = (X, Y)\nBrief explanation in English (1-2 sentences)."
+          },
+          "part2": {
+            "title": "Study 1（Gemini 2.5 Flash）模态渐进冻结实算结果表（N = 96–100）",
+            "columns": [
+              "实验配置",
+              "N",
+              "4-Class Acc (95% CI)",
+              "Macro-F1",
+              "Cohen's κ",
+              "维度均值 Acc",
+              "p_FDR"
+            ],
+            "rows": [
+              {
+                "实验配置": "Exp 1 · Vision Only (V)",
+                "N": "96",
+                "4-Class Acc (95% CI)": "33.3% [24.0%, 42.7%]",
+                "Macro-F1": "0.242",
+                "Cohen's κ": "0.091",
+                "维度均值 Acc": "57.8%",
+                "p_FDR": "0.0250"
+              },
+              {
+                "实验配置": "Exp 2 · Video + Audio Non-Semantic (V+A)",
+                "N": "100",
+                "4-Class Acc (95% CI)": "49.0% [39.0%, 59.0%]",
+                "Macro-F1": "0.444",
+                "Cohen's κ": "0.311",
+                "维度均值 Acc": "68.0%",
+                "p_FDR": "0.0002"
+              },
+              {
+                "实验配置": "Exp 3 · Video + Audio + Text (V+A+T)",
+                "N": "100",
+                "4-Class Acc (95% CI)": "63.0% [54.0%, 72.0%]",
+                "Macro-F1": "0.606",
+                "Cohen's κ": "0.501",
+                "维度均值 Acc": "78.5%",
+                "p_FDR": "0.0002"
+              },
+              {
+                "实验配置": "Exp 4 · V+A+T + Verbalized Physio",
+                "N": "100",
+                "4-Class Acc (95% CI)": "69.0% [60.0%, 78.0%]",
+                "Macro-F1": "0.689",
+                "Cohen's κ": "0.587",
+                "维度均值 Acc": "83.5%",
+                "p_FDR": "0.0002"
+              }
+            ]
+          },
+          "part3": {
+            "title": "Study 1 vs Study 2 模态渐进复现图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure2_Study1_vs_Study2_Replication.png",
+            "apaSentence": "In Study 1 (Gemini 2.5 Flash, N = 100), progressive multimodal integration monotonically improved 4-class moral emotion recognition from Vision-only (33.3%, κ = 0.091, p_FDR = .0250) to V+A non-semantic (49.0%, κ = 0.311), V+A+T (63.0%, κ = 0.502), and V+A+T plus verbalized physiological cues (69.0%, Macro-F1 = 0.689, κ = 0.587, p_FDR = .0002)."
+          }
+        }
+      },
+      "llm_zero_shot__2": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "✨ 研究2 · Qwen2.5-Omni-7B（本地开源 RTX 5090）模态渐进与生理文字化融合",
+        "collapsed": false,
+        "_ts": 1798418825182,
+        "result": {
+          "ok": true,
+          "strategyKey": "zero_shot",
+          "title": "✨ 大模型零样本跨模型复现：Qwen2.5-Omni-7B（Study 2 · Local RTX 5090）",
+          "librarySource": "psychai.llm.llm_analyzers.ZeroShotLlmAnalyzer (Precomputed V4 Frozen Results)",
+          "usedVariables": {
+            "model": "Qwen2.5-Omni-7B (Local Open-Weight · RTX 5090, Mar 2025)",
+            "modalities": [
+              "vision (native 1fps≤20f)",
+              "audio (native 16kHz)",
+              "text (native)",
+              "physio (verbalized JSON)"
+            ],
+            "table": "data/study2_classification_sig.csv"
+          },
+          "part1": {
+            "title": "本地开源 Qwen2.5-Omni-7B 系统提示词与生理特征文字化输入预览",
+            "summary": "目标模型：Qwen2.5-Omni-7B（完全离线本地运行于 RTX 5090，无云端 API 依赖）。原生接收 20 帧视频 + 16kHz 音轨，生理特征通过 study2_physio_table.json 转译为自然语言注入。",
+            "promptPreview": "[System Prompt]\nYou are Qwen, a virtual human developed by the Qwen Team, Alibaba Group, capable of perceiving auditory and visual inputs, as well as generating text and speech.\n\n[User Prompt (Exp 4 V+A+T+Physio)]\nA numeric score is required for each dimension in all cases.\nEmotional Dimensions: Sympathy, Inspiration\n=== Extra Information ===\n[Participant 1 Verbalized Physiological Summary]\nThermal imaging analysis result: The temperature at facial landmark 0 increases from the beginning to the end of the recording. This landmark lies on the general facial surface. Temperature changes may reflect overall emotional engagement or autonomic activation.；The temperature at facial landmark 1 increases from the beginning to the end of the recording. This landmark lies on the general facial surface. Temperature changes may reflect overall emotional engagement or autonomic activation.；The temperature at facial landmark 2 increases from the beginning to the end of the recording. This landm\n=== Scoring Rules (Mandatory) ===\n* Assign an integer score from 1 to 10 for each dimension.\n* You must output a score for both sympathy and inspiration in every case.\n* Sympathy = other-oriented prosocial concern/compassion for someone in distress or hardship (NOT mere positive engagement).\n* Inspiration = feeling uplifted, admired, or motivated by exceptional moral or personal achievement.\n* If emotional cues for a dimension are weak, ambiguous, or absent, assign a low score (1-3).\n=== Output Format (Strict) ===\n(sympathy, inspiration) = (X, Y)\nBrief explanation in English (1-2 sentences)."
+          },
+          "part2": {
+            "title": "Study 2（Qwen2.5-Omni-7B）模态渐进冻结实算表（N = 100–102）",
+            "columns": [
+              "配置 (Config)",
+              "N",
+              "4-Class Acc (95% CI)",
+              "Macro-F1",
+              "Cohen's κ",
+              "维度均值 Acc",
+              "p_perm"
+            ],
+            "rows": [
+              {
+                "配置 (Config)": "exp1_vision",
+                "N": "102",
+                "4-Class Acc (95% CI)": "29.4% [20.6%, 38.2%]",
+                "Macro-F1": "0.1316",
+                "Cohen's κ": "0.0150",
+                "维度均值 Acc": "53.4%",
+                "p_perm": "0.2912"
+              },
+              {
+                "配置 (Config)": "exp2_va_nosem",
+                "N": "100",
+                "4-Class Acc (95% CI)": "56.0% [46.0%, 66.0%]",
+                "Macro-F1": "0.5257",
+                "Cohen's κ": "0.4110",
+                "维度均值 Acc": "76.0%",
+                "p_perm": "0.0003"
+              },
+              {
+                "配置 (Config)": "exp3_vat",
+                "N": "100",
+                "4-Class Acc (95% CI)": "48.0% [38.0%, 57.0%]",
+                "Macro-F1": "0.4063",
+                "Cohen's κ": "0.3063",
+                "维度均值 Acc": "70.0%",
+                "p_perm": "0.0003"
+              },
+              {
+                "配置 (Config)": "exp4_vat_physio",
+                "N": "100",
+                "4-Class Acc (95% CI)": "57.0% [47.0%, 67.0%]",
+                "Macro-F1": "0.5216",
+                "Cohen's κ": "0.4264",
+                "维度均值 Acc": "77.0%",
+                "p_perm": "0.0003"
+              }
+            ]
+          },
+          "part3": {
+            "title": "Study 2 四分类混淆矩阵图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure6_Study2_Confusion_Matrices.png",
+            "apaSentence": "In Study 2 (local open-weight Qwen2.5-Omni-7B on identical N = 100 data), multimodal expansion replicated Study 1's core Psych-SSL advantage: Vision-only (29.4%, κ = 0.015, p = .291) jumped to 56.0% with non-semantic V+A (κ = 0.411, p = .0003), 48.0% with V+A+T, and peaked at 57.0% when adding verbalized physiological summaries (Macro-F1 = 0.522, κ = 0.426, p = .0003; McNemar p = .0352 vs. V+A+T)."
+          }
+        }
+      },
+      "llm_cot": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "✨ 研究1-2 · 思维链分步推理（Chain-of-Thought, Exp 5）",
+        "collapsed": false,
+        "_ts": 1798418825183,
+        "result": {
+          "ok": true,
+          "strategyKey": "cot",
+          "title": "✨ 大模型策略分析：Chain-of-Thought 思维链（Study 1 & Study 2 · Exp 5）",
+          "librarySource": "psychai.llm.llm_analyzers.CoTLlmAnalyzer (Precomputed V4 Frozen Results)",
+          "usedVariables": {
+            "models": "Gemini 2.5 Flash (Study 1) & Qwen2.5-Omni-7B (Study 2)",
+            "strategy": "4-Step Structured CoT Block"
+          },
+          "part1": {
+            "title": "Exp 5 思维链完整提示词（Exact COT_BLOCK Prompt）",
+            "summary": "在主评分提示词前注入四步结构化心理推理链（定义构念 → 逐通道检视线索 → 跨模态收敛校验 → 输出 1–10 整数评分）。",
+            "promptPreview": "[Important] Reason step by step before assigning scores:\nStep 1. Define Sympathy vs. Inspiration.\nStep 2. Review observable cues across facial expression, posture/head movement, vocal prosody, and speech content.\nStep 3. Check cross-modal convergence (high sympathy vs. high inspiration vs. both vs. neither).\nStep 4. Output final integer scores (1-10) in the strict format.\n\nA numeric score is required for each dimension in all cases.\nEmotional Dimensions: Sympathy, Inspiration\n=== Extra Information ===\n(Step-by-step multimodal reasoning before final score)\n=== Scoring Rules (Mandatory) ===\n* Assign an integer score from 1 to 10 for each dimension.\n* You must output a score for both sympathy and inspiration in every case.\n* Sympathy = other-oriented prosocial concern/compassion for someone in distress or hardship (NOT mere positive engagement).\n* Inspiration = feeling uplifted, admired, or motivated by exceptional moral or personal achievement.\n* If emotional cues for a dimension are weak, ambiguous, or absent, assign a low score (1-3).\n=== Output Format (Strict) ===\n(sympathy, inspiration) = (X, Y)\nBrief explanation in English (1-2 sentences)."
+          },
+          "part2": {
+            "title": "Study 1 vs Study 2 思维链（Exp 5）实算性能对比表",
+            "columns": [
+              "研究与模型",
+              "N",
+              "4-Class Acc (95% CI)",
+              "Macro-F1",
+              "Cohen's κ",
+              "维度均值 Acc",
+              "p 值"
+            ],
+            "rows": [
+              {
+                "研究与模型": "Study 1 · Gemini 2.5 Flash (Exp 5 CoT)",
+                "N": "100",
+                "4-Class Acc (95% CI)": "66.0% [57.0%, 75.0%]",
+                "Macro-F1": "0.654",
+                "Cohen's κ": "0.544",
+                "维度均值 Acc": "81.0%",
+                "p 值": "p_FDR = 0.0002"
+              },
+              {
+                "研究与模型": "Study 2 · Qwen2.5-Omni-7B (Exp 5 CoT)",
+                "N": "100",
+                "4-Class Acc (95% CI)": "45.0% [35.0%, 55.0%]",
+                "Macro-F1": "0.433",
+                "Cohen's κ": "0.264",
+                "维度均值 Acc": "70.0%",
+                "p 值": "p_perm = 0.0003"
+              }
+            ]
+          },
+          "part3": {
+            "title": "单受试者多模态推理解释示例与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure5_Updated_With_Qwen25.png",
+            "apaSentence": "Chain-of-Thought prompting (Exp 5, N = 100) achieved 66.0% accuracy (κ = 0.544) on Gemini 2.5 Flash and 45.0% (κ = 0.264) on Qwen2.5-Omni-7B; notably, on Qwen2.5-Omni-7B CoT yielded the strongest within-condition self-report Inspiration alignment (partial ρ = .435, p = .0005), showing that verbose reasoning aids continuous intensity calibration even when 4-class thresholding fluctuates."
+          }
+        }
+      },
+      "llm_knowledge_inj": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "✨ 研究1-2 · 心理学构念领域知识注入（Knowledge Injection, Exp 6）",
+        "collapsed": false,
+        "_ts": 1798418825184,
+        "result": {
+          "ok": true,
+          "strategyKey": "knowledge_inj",
+          "title": "✨ 大模型策略分析：心理学构念知识注入（Study 1 & Study 2 · Exp 6）",
+          "librarySource": "psychai.llm.llm_analyzers.KnowledgeInjectionLlmAnalyzer (Precomputed V4 Frozen Results)",
+          "usedVariables": {
+            "models": "Gemini 2.5 Flash (Study 1) & Qwen2.5-Omni-7B (Study 2)",
+            "strategy": "FACS / Prosody / Posture Construct Dictionary Injection"
+          },
+          "part1": {
+            "title": "Exp 6 心理学领域知识注入完整提示词（Exact KNOW_BLOCK Prompt）",
+            "summary": "向模型显式注入同情（内眉上扬/前倾/柔和语调）与启发（微笑/抬颊/昂扬语调）的可观察心理学构念操作化定义。",
+            "promptPreview": "Conceptual references (apply only when supported by observable evidence):\n1. Sympathy: concerned/softened facial expression (inner brow raise/knit, serious/compassionate gaze), slight forward head tilt, softer/slower vocal delivery, speech acknowledging another person's pain, vulnerability, or hardship.\n2. Inspiration: engaged positive expression (subtle smile, lifted cheeks/brows, bright attentive eyes), upright/open posture, animated/expressive vocal delivery, speech expressing admiration, praise, pride, or desire to emulate excellence.\n\nA numeric score is required for each dimension in all cases.\nEmotional Dimensions: Sympathy, Inspiration\n=== Extra Information ===\n(Apply conceptual references only when supported by observable evidence)\n=== Scoring Rules (Mandatory) ===\n* Assign an integer score from 1 to 10 for each dimension.\n* You must output a score for both sympathy and inspiration in every case.\n* Sympathy = other-oriented prosocial concern/compassion for someone in distress or hardship (NOT mere positive engagement).\n* Inspiration = feeling uplifted, admired, or motivated by exceptional moral or personal achievement.\n* If emotional cues for a dimension are weak, ambiguous, or absent, assign a low score (1-3).\n=== Output Format (Strict) ===\n(sympathy, inspiration) = (X, Y)\nBrief explanation in English (1-2 sentences)."
+          },
+          "part2": {
+            "title": "Study 1 vs Study 2 知识注入（Exp 6）实算性能对比表",
+            "columns": [
+              "研究与模型",
+              "N",
+              "4-Class Acc (95% CI)",
+              "Macro-F1",
+              "Cohen's κ",
+              "维度均值 Acc",
+              "p 值"
+            ],
+            "rows": [
+              {
+                "研究与模型": "Study 1 · Gemini 2.5 Flash (Exp 6 KnowInj)",
+                "N": "100",
+                "4-Class Acc (95% CI)": "70.0% [61.0%, 79.0%]",
+                "Macro-F1": "0.687",
+                "Cohen's κ": "0.598",
+                "维度均值 Acc": "83.0%",
+                "p 值": "p_FDR = 0.0002"
+              },
+              {
+                "研究与模型": "Study 2 · Qwen2.5-Omni-7B (Exp 6 KnowInj)",
+                "N": "100",
+                "4-Class Acc (95% CI)": "43.0% [33.0%, 52.0%]",
+                "Macro-F1": "0.365",
+                "Cohen's κ": "0.227",
+                "维度均值 Acc": "66.5%",
+                "p 值": "p_perm = 0.0003"
+              }
+            ]
+          },
+          "part3": {
+            "title": "策略层级对照图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure2_Study1_vs_Study2_Replication.png",
+            "apaSentence": "Injecting operationalized psychological construct definitions (Exp 6) boosted frontier Gemini 2.5 Flash to 70.0% accuracy (Macro-F1 = 0.687, κ = 0.598, p_FDR = .0002), whereas the 7B open-weight Qwen2.5-Omni-7B scored 43.0% (κ = 0.227) yet attained its highest within-condition observer Inspiration alignment (partial ρ = .384, p = .0005), illustrating model-capacity dependence in prompt-based knowledge utilization."
+          }
+        }
+      },
+      "llm_few_shot": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "✨ 研究1-2 · 少样本四象限示范提示（Few-Shot Prompting, Exp 7）",
+        "collapsed": false,
+        "_ts": 1798418825185,
+        "result": {
+          "ok": true,
+          "strategyKey": "few_shot",
+          "title": "✨ 大模型策略分析：Few-Shot 四象限示范（Study 1 & Study 2 · Exp 7）",
+          "librarySource": "psychai.llm.llm_analyzers.FewShotLlmAnalyzer (Precomputed V4 Frozen Results)",
+          "usedVariables": {
+            "models": "Gemini 2.5 Flash (Study 1) & Qwen2.5-Omni-7B (Study 2)",
+            "strategy": "4-Quadrant Archetypal Exemplars (ELVT / SYMP / INSP / CTRL)"
+          },
+          "part1": {
+            "title": "Exp 7 四象限少样本示范完整提示词（Exact FEWSHOT_BLOCK Prompt）",
+            "summary": "提供道德升华（8, 8）、纯同情（8, 2）、纯启发（2, 8）与控制组（1, 2）四组典型心理学观察范例以锚定评定量表边界。",
+            "promptPreview": "Reference scoring patterns from similar psychological observations:\n- Example A (Elevation: high sympathy + high inspiration): Participant describes someone enduring severe hardship/sacrifice for family with moved/touched language and warm serious tone -> (sympathy, inspiration) = (8, 8)\n- Example B (Sympathy only): Participant expresses sadness, distress, or anger about victims' suffering with subdued tone and no admiration/uplift -> (sympathy, inspiration) = (8, 2)\n- Example C (Inspiration only): Participant expresses excitement, pride, or admiration for an extraordinary achievement with energetic tone and no distress -> (sympathy, inspiration) = (2, 8)\n- Example D (Control: neither): Participant calmly discusses an ordinary/neutral instructional topic with flat affect -> (sympathy, inspiration) = (1, 2)\n\nA numeric score is required for each dimension in all cases.\nEmotional Dimensions: Sympathy, Inspiration\n=== Extra Information ===\n(4-quadrant reference exemplars provided above)\n=== Scoring Rules (Mandatory) ===\n* Assign an integer score from 1 to 10 for each dimension.\n* You must output a score for both sympathy and inspiration in every case.\n* Sympathy = other-oriented prosocial concern/compassion for someone in distress or hardship (NOT mere positive engagement).\n* Inspiration = feeling uplifted, admired, or motivated by exceptional moral or personal achievement.\n* If emotional cues for a dimension are weak, ambiguous, or absent, assign a low score (1-3).\n=== Output Format (Strict) ===\n(sympathy, inspiration) = (X, Y)\nBrief explanation in English (1-2 sentences)."
+          },
+          "part2": {
+            "title": "Study 1 vs Study 2 少样本示范（Exp 7）实算性能对比表",
+            "columns": [
+              "研究与模型",
+              "N",
+              "4-Class Acc (95% CI)",
+              "Macro-F1",
+              "Cohen's κ",
+              "维度均值 Acc",
+              "p 值"
+            ],
+            "rows": [
+              {
+                "研究与模型": "Study 1 · Gemini 2.5 Flash (Exp 7 Few-Shot)",
+                "N": "100",
+                "4-Class Acc (95% CI)": "66.0% [57.0%, 75.0%]",
+                "Macro-F1": "0.643",
+                "Cohen's κ": "0.542",
+                "维度均值 Acc": "78.0%",
+                "p 值": "p_FDR = 0.0002"
+              },
+              {
+                "研究与模型": "Study 2 · Qwen2.5-Omni-7B (Exp 7 Few-Shot)",
+                "N": "100",
+                "4-Class Acc (95% CI)": "48.0% [38.0%, 58.0%]",
+                "Macro-F1": "0.442",
+                "Cohen's κ": "0.310",
+                "维度均值 Acc": "70.5%",
+                "p 值": "p_perm = 0.0003"
+              }
+            ]
+          },
+          "part3": {
+            "title": "策略层级对比图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure2_Study1_vs_Study2_Replication.png",
+            "apaSentence": "Four-quadrant Few-Shot prompting (Exp 7) achieved 66.0% accuracy (κ = 0.542) on Gemini 2.5 Flash and 48.0% (κ = 0.310) on Qwen2.5-Omni-7B, while substantially strengthening Sympathy construct separation on Qwen2.5-Omni-7B (congruent η² = 0.273, p < .0001)."
+          }
+        }
+      },
+      "llm_agentic": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "✨ 研究1-2 · 多智能体证据整合（Gemini Agentic / CARE-MAS / MODA v2）",
+        "collapsed": false,
+        "_ts": 1798418825186,
+        "result": {
+          "ok": true,
+          "strategyKey": "agentic",
+          "title": "✨ 大模型多智能体协同：Agentic Exp 9 / CARE-MAS / MODA v2",
+          "librarySource": "psychai.llm.llm_analyzers.AgenticLlmAnalyzer (Precomputed V4 Frozen Results)",
+          "usedVariables": {
+            "models": "Gemini 2.5 Flash (Exp 9) & Qwen2.5-Omni-7B (CARE-MAS & MODA v2)",
+            "tables": "data/study1_significance_frozen.csv + data/care_mas_summary.csv + data/moda_agent_v2_summary.csv"
+          },
+          "part1": {
+            "title": "多智能体角色分工与证据整合提示词架构（Agentic / CARE-MAS / MODA v2）",
+            "summary": "对比自由对话式多智能体（在 7B 模型上易产生过度辩论漂移：43.0%）与结构化对数概率/正交分工多智能体（CARE-MAS 达 61.0%–63.0%；MODA v2 正交双专家达 67.0%，比 Exp 3 提升 +19.0%, p = .0012）。",
+            "promptPreview": "[Multi-Agent Architecture]\n- Agent A (Nonverbal Specialist): Evaluates facial FACS AU, posture, & vocal prosody (NO_SEM_HEADER)\n- Agent B (Physiological Specialist): Evaluates verbalized thermal & rPPG cardiovascular summaries\n- Agent C/D (Decoupled Sympathy vs. Inspiration Evaluators): Independent orthogonal scoring heads\n- Falsifier / Aggregator: Inverse-entropy logprob weighting + cross-modal conflict falsification\n  -> Final calibrated (sympathy, inspiration) & 4-class prediction"
+          },
+          "part2": {
+            "title": "Study 1 & Study 2 多智能体架构冻结实算性能表",
+            "columns": [
+              "多智能体配置",
+              "模型",
+              "4-Class Acc",
+              "Macro-F1",
+              "Cohen's κ",
+              "对比基线差异 (p)"
+            ],
+            "rows": [
+              {
+                "多智能体配置": "Exp 9 · Multi-Agent Evidence Integration",
+                "模型": "Gemini 2.5 Flash (N=99)",
+                "4-Class Acc": "75.8%",
+                "Macro-F1": "0.752",
+                "Cohen's κ": "0.675",
+                "对比基线差异 (p)": "p_FDR = 0.0002 (Study 1 最高)"
+              },
+              {
+                "多智能体配置": "CARE-MAS Step 4 (Full + Falsifier)",
+                "模型": "Qwen2.5-Omni-7B (N=100)",
+                "4-Class Acc": "61.0%",
+                "Macro-F1": "0.612",
+                "Cohen's κ": "0.478",
+                "对比基线差异 (p)": "+13.0% vs Exp3 (p=0.0448)"
+              },
+              {
+                "多智能体配置": "CARE-MAS Physio Logprob Specialist",
+                "模型": "Qwen2.5-Omni-7B (N=100)",
+                "4-Class Acc": "63.0%",
+                "Macro-F1": "0.625",
+                "Cohen's κ": "0.504",
+                "对比基线差异 (p)": "+15.0% vs Exp3 (p=0.0236)"
+              },
+              {
+                "多智能体配置": "MODA v2 Orthogonal Pair (DecSymp + VA/VATP Insp)",
+                "模型": "Qwen2.5-Omni-7B (N=100)",
+                "4-Class Acc": "67.0%",
+                "Macro-F1": "0.663",
+                "Cohen's κ": "0.560",
+                "对比基线差异 (p)": "+19.0% vs Exp3 (p=0.0012)"
+              }
+            ]
+          },
+          "part3": {
+            "title": "三研究整体架构图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure1_Three_Study_Architecture.png",
+            "apaSentence": "Structured multi-agent evidence integration yielded the highest non-fine-tuned accuracy in both studies: Gemini 2.5 Flash Agentic (Exp 9) reached 75.8% (Macro-F1 = 0.752, κ = 0.675, p_FDR = .0002), while on local Qwen2.5-Omni-7B replacing naive free-form debate (43.0%) with logprob-calibrated CARE-MAS (61.0%, p = .0448 vs. Exp 3) and orthogonal construct-routed MODA v2 achieved 67.0% (Macro-F1 = 0.663, κ = 0.560, Δ = +19.0% vs. Exp 3, p = .0012)."
+          }
+        }
+      },
+      "llm_lora_sft": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "✨ 研究2 · 本地开源 7B 小样本 LoRA 微调（Exp 8a LoRA-SFT · RTX 5090）",
+        "collapsed": false,
+        "_ts": 1798418825187,
+        "result": {
+          "ok": true,
+          "strategyKey": "lora_sft",
+          "title": "✨ 大模型参数微调：Exp 8a LoRA-SFT（Qwen2.5-Omni-7B · Out-of-Fold CV）",
+          "librarySource": "psychai.llm.llm_analyzers.LoraSftLlmAnalyzer (Precomputed V4 Frozen Results)",
+          "usedVariables": {
+            "model": "Qwen2.5-Omni-7B + LoRA (RTX 5090, Out-of-Fold CV)",
+            "table": "data/exp8a_lora_sft_summary.csv"
+          },
+          "part1": {
+            "title": "LoRA SFT 小样本交叉验证配置与输入格式",
+            "summary": "在完全相同的 N = 100 道德升华数据上，以严格 Out-of-Fold 交叉验证在本地 RTX 5090 对 Qwen2.5-Omni-7B 进行 LoRA 微调，对比零样本 Exp 3（48.0%）实现 +30.0% 跨越式提升。",
+            "promptPreview": "[LoRA SFT Configuration — V4 Study 2 Exp 8a]\nBase Model: Qwen2.5-Omni-7B (bf16, RTX 5090)\nEvaluation: Strict Out-of-Fold Cross-Validation (N = 100, 0 data leakage)\nTarget Format: (sympathy, inspiration) = (X, Y)\nElapsed Wall-Clock Time: 2,275.5 s (~37.9 min)"
+          },
+          "part2": {
+            "title": "Exp 8a LoRA-SFT 冻结实算结果表（N = 100）",
+            "columns": [
+              "指标",
+              "Exp 8a LoRA-SFT",
+              "对比零样本 Exp 3 (V+A+T)",
+              "统计检验"
+            ],
+            "rows": [
+              {
+                "指标": "4-Class Accuracy",
+                "Exp 8a LoRA-SFT": "78.0%",
+                "对比零样本 Exp 3 (V+A+T)": "48.0%",
+                "统计检验": "Δ = +30.0% [19.0%, 41.0%], p = 0.0002"
+              },
+              {
+                "指标": "Macro-F1 / Cohen's κ",
+                "Exp 8a LoRA-SFT": "F1 = 0.7735 / κ = 0.7055",
+                "对比零样本 Exp 3 (V+A+T)": "F1 = 0.4063 / κ = 0.3063",
+                "统计检验": "超越研究 1 Gemini 2.5 Flash 全部零样本与 Agentic 配置"
+              },
+              {
+                "指标": "分维度准确率 (Symp / Insp)",
+                "Exp 8a LoRA-SFT": "88.0% / 84.0%",
+                "对比零样本 Exp 3 (V+A+T)": "58.0% / 82.0%",
+                "统计检验": "Sympathy 维提升 +30.0%"
+              }
+            ]
+          },
+          "part3": {
+            "title": "Study 2 混淆矩阵与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure6_Study2_Confusion_Matrices.png",
+            "apaSentence": "Strict out-of-fold LoRA supervised fine-tuning of local open-weight Qwen2.5-Omni-7B (Exp 8a, N = 100) achieved 78.0% 4-class accuracy (Macro-F1 = 0.774, κ = 0.706; Sympathy = 88.0%, Inspiration = 84.0%), outperforming zero-shot V+A+T by +30.0% (95% CI [+19.0%, +41.0%], p = .0002) and surpassing even proprietary Gemini 2.5 Flash Agentic (75.8%)."
+          }
+        }
+      },
+      "llm_head_ft": {
+        "stepState": "done",
+        "runMode": "full",
+        "customTitle": "✨ 研究3 · 跨数据集细微情绪泛化与冻结表征 Head-FT（RLTD / MU3D / CH-SIMS-v2）",
+        "collapsed": false,
+        "_ts": 1798418825188,
+        "result": {
+          "ok": true,
+          "strategyKey": "head_ft",
+          "title": "✨ 大模型跨语料泛化与 Head-FT：Qwen2.5-Omni-7B（RLTD / MU3D / CH-SIMS-v2）",
+          "librarySource": "psychai.llm.llm_analyzers.HeadFtLlmAnalyzer (Precomputed V4 Frozen Results)",
+          "usedVariables": {
+            "model": "Qwen2.5-Omni-7B (Local Open-Weight · RTX 5090)",
+            "datasets": "RLTD (N=108), MU3D (N=320, 80 speakers), CH-SIMS-v2 Subtle (N=228)",
+            "table": "data/study3_classification_sig.csv + data/study4_unified_3corpus_summary.csv"
+          },
+          "part1": {
+            "title": "Study 3 三大细微心理状态语料库零样本与 Head-FT 统一范式",
+            "summary": "使用完全相同的本地开源 Qwen2.5-Omni-7B 模型，零样本迁移至三大非基本情绪细微心理状态视频库（法庭高风险谎言 RLTD、受控 2×2 欺骗 MU3D、中文跨模态不一致细微情感 CH-SIMS-v2），并与冻结表征线性探针（Head-FT）对比。",
+            "promptPreview": "[Study 3 Cross-Dataset Zero-Shot & Frozen Head-FT Protocol]\n- Study 3A (RLTD, N = 108): High-stakes courtroom Truth vs. Deception video+audio+text\n- Study 3B (MU3D, N = 320, 80 speakers): 2×2 Veracity (Truth/Lie) × Valence (Pos/Neg)\n- Study 3C (CH-SIMS-v2 Subtle, N = 228): Modality-incongruent subtle Chinese affect\n- Frozen Head-FT: Extract last-layer H_eos & H_mean -> L2 Linear Head (no LLM weight update)"
+          },
+          "part2": {
+            "title": "Study 3 三大细微情绪语料库 Qwen2.5-Omni-7B 冻结实算总表",
+            "columns": [
+              "语料库",
+              "配置",
+              "N",
+              "Accuracy (95% CI)",
+              "Macro-F1",
+              "Cohen's κ",
+              "AUC / r (p_perm)"
+            ],
+            "rows": [
+              {
+                "语料库": "RLTD",
+                "配置": "vision",
+                "N": "103",
+                "Accuracy (95% CI)": "46.6% [36.9%, 56.3%]",
+                "Macro-F1": "0.423",
+                "Cohen's κ": "-0.094",
+                "AUC / r (p_perm)": "0.591 (p=0.8990)"
+              },
+              {
+                "语料库": "RLTD",
+                "配置": "vat_zeroshot",
+                "N": "94",
+                "Accuracy (95% CI)": "66.0% [55.3%, 75.5%]",
+                "Macro-F1": "0.659",
+                "Cohen's κ": "0.319",
+                "AUC / r (p_perm)": "0.653 (p=0.0013)"
+              },
+              {
+                "语料库": "RLTD",
+                "配置": "cot",
+                "N": "102",
+                "Accuracy (95% CI)": "59.8% [50.0%, 68.6%]",
+                "Macro-F1": "0.598",
+                "Cohen's κ": "0.196",
+                "AUC / r (p_perm)": "0.573 (p=0.0383)"
+              },
+              {
+                "语料库": "RLTD",
+                "配置": "knowinj",
+                "N": "107",
+                "Accuracy (95% CI)": "65.4% [56.1%, 73.8%]",
+                "Macro-F1": "0.648",
+                "Cohen's κ": "0.310",
+                "AUC / r (p_perm)": "0.615 (p=0.0007)"
+              },
+              {
+                "语料库": "RLTD",
+                "配置": "agentic",
+                "N": "108",
+                "Accuracy (95% CI)": "61.1% [51.8%, 70.4%]",
+                "Macro-F1": "0.608",
+                "Cohen's κ": "0.225",
+                "AUC / r (p_perm)": "0.574 (p=0.0173)"
+              },
+              {
+                "语料库": "CHSIMSV2",
+                "配置": "vision",
+                "N": "228",
+                "Accuracy (95% CI)": "73.7% [68.0%, 79.4%]",
+                "Macro-F1": "0.736",
+                "Cohen's κ": "0.471",
+                "AUC / r (p_perm)": "0.496 (p=0.0003)"
+              },
+              {
+                "语料库": "CHSIMSV2",
+                "配置": "vat_zeroshot",
+                "N": "228",
+                "Accuracy (95% CI)": "78.5% [73.2%, 83.8%]",
+                "Macro-F1": "0.782",
+                "Cohen's κ": "0.565",
+                "AUC / r (p_perm)": "0.568 (p=0.0003)"
+              },
+              {
+                "语料库": "CHSIMSV2",
+                "配置": "cot",
+                "N": "223",
+                "Accuracy (95% CI)": "66.4% [60.1%, 72.7%]",
+                "Macro-F1": "0.617",
+                "Cohen's κ": "0.297",
+                "AUC / r (p_perm)": "0.279 (p=0.0003)"
+              },
+              {
+                "语料库": "CHSIMSV2",
+                "配置": "knowinj",
+                "N": "228",
+                "Accuracy (95% CI)": "68.0% [61.8%, 73.7%]",
+                "Macro-F1": "0.634",
+                "Cohen's κ": "0.326",
+                "AUC / r (p_perm)": "0.025 (p=0.0003)"
+              },
+              {
+                "语料库": "CHSIMSV2",
+                "配置": "agentic",
+                "N": "228",
+                "Accuracy (95% CI)": "68.4% [62.3%, 74.1%]",
+                "Macro-F1": "0.640",
+                "Cohen's κ": "0.336",
+                "AUC / r (p_perm)": "0.040 (p=0.0003)"
+              },
+              {
+                "语料库": "MU3D",
+                "配置": "vision",
+                "N": "320",
+                "Accuracy (95% CI)": "27.2% [22.2%, 31.9%]",
+                "Macro-F1": "0.149",
+                "Cohen's κ": "0.029",
+                "AUC / r (p_perm)": "0.510 (p=0.0483)"
+              },
+              {
+                "语料库": "MU3D",
+                "配置": "vat_zeroshot",
+                "N": "320",
+                "Accuracy (95% CI)": "53.1% [47.5%, 58.4%]",
+                "Macro-F1": "0.424",
+                "Cohen's κ": "0.375",
+                "AUC / r (p_perm)": "0.447 (p=0.0003)"
+              },
+              {
+                "语料库": "MU3D",
+                "配置": "cot",
+                "N": "319",
+                "Accuracy (95% CI)": "51.1% [45.5%, 56.4%]",
+                "Macro-F1": "0.422",
+                "Cohen's κ": "0.348",
+                "AUC / r (p_perm)": "0.504 (p=0.0003)"
+              },
+              {
+                "语料库": "MU3D",
+                "配置": "knowinj",
+                "N": "320",
+                "Accuracy (95% CI)": "50.3% [45.0%, 55.6%]",
+                "Macro-F1": "0.408",
+                "Cohen's κ": "0.338",
+                "AUC / r (p_perm)": "0.507 (p=0.0003)"
+              },
+              {
+                "语料库": "MU3D",
+                "配置": "agentic",
+                "N": "320",
+                "Accuracy (95% CI)": "50.6% [45.0%, 55.9%]",
+                "Macro-F1": "0.413",
+                "Cohen's κ": "0.342",
+                "AUC / r (p_perm)": "0.504 (p=0.0003)"
+              }
+            ]
+          },
+          "part3": {
+            "title": "三语料库跨数据集泛化与 Head-FT 对比图与 APA 7 报告句",
+            "imageUrl": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure15_Study4_CrossCorpus_Results.png",
+            "apaSentence": "Across three independent subtle-state video corpora, local Qwen2.5-Omni-7B zero-shot V+A+T generalized well above chance on RLTD courtroom deception (66.0% parsed, κ = 0.319, p = .0013), MU3D 2×2 veracity×valence (53.1% 4-class, 99.4% valence, κ = 0.375, p = .0003), and CH-SIMS-v2 modality-incongruent subtle affect (78.5%, κ = 0.565, r = .568, surpassing 2,404-sample supervised BERT by +14.9%), with frozen Head-FT further elevating MU3D to 64.1% (AUC = 0.701, p = .0002) and CH-SIMS-v2 to 79.8% (AUC = 0.864, r = .630)."
+          }
+        }
+      }
+    },
+    "vizFigures": [
+      {
+        "title": "Figure 1 · Three-Study Architecture",
+        "url": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure1_Three_Study_Architecture.png"
+      },
+      {
+        "title": "Figure 2 · Study 1 vs Study 2 Replication",
+        "url": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure2_Study1_vs_Study2_Replication.png"
+      },
+      {
+        "title": "Figure 3 · Three-Criterion & Shortcut Audit",
+        "url": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure3_ThreeCriterion_and_Shortcut_Audit.png"
+      },
+      {
+        "title": "Figure 4 · Study 3 Subtle Generalization",
+        "url": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure4_Study3_Subtle_Generalization.png"
+      },
+      {
+        "title": "Figure 6 · Study 2 Confusion Matrices",
+        "url": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure6_Study2_Confusion_Matrices.png"
+      },
+      {
+        "title": "Figure 15 · Study 4 Cross-Corpus Probing Results",
+        "url": "/api/fs/image?path=/projects/tutorial_2_psych_ssl/psychai_outputs/figures/Figure15_Study4_CrossCorpus_Results.png"
+      }
+    ],
+    "activeVizIdx": 0,
+    "lastRunLog": [
+      "[Tutorial 2] 已挂载 LLM-043 V4 冻结实算结果（传统统计 5 项、机器学习 5 项、大模型分析 8 项，共 18 张分析卡片，零重跑、零造假）。"
+    ],
+    "completedStepIds": [
+      "stats_anova_lmm",
+      "stats_corr_partial",
+      "stats_nonparam_group",
+      "stats_hierarchical_reg",
+      "stats_anova_lmm__2",
+      "ml_rf_model",
+      "ml_logreg_l2",
+      "ml_logreg_l2__2",
+      "ml_logreg_l2__3",
+      "ml_ridge_lasso",
+      "llm_zero_shot",
+      "llm_zero_shot__2",
+      "llm_cot",
+      "llm_knowledge_inj",
+      "llm_few_shot",
+      "llm_agentic",
+      "llm_lora_sft",
+      "llm_head_ft"
+    ]
+  },
+  "stage5": {},
+  "stage6": {},
+  "settings": {
+    "uiLang": "zh-CN",
+    "models": [
+      {
+        "id": "m_gemini_25_flash_v4",
+        "name": "✨ Gemini 2.5 Flash (Study 1 论文模型 · Proprietary API)",
+        "type": "api",
+        "provider": "gemini",
+        "origin": "api",
+        "license": "proprietary",
+        "model": "gemini-2.5-flash",
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "apiKeyMasked": "[CONFIGURE_YOUR_KEY_TO_RERUN]",
+        "enabled": true
+      },
+      {
+        "id": "m_qwen25_omni_7b_v4",
+        "name": "🖥️ Qwen2.5-Omni-7B (Study 2 & 3 本地开源多模态模型 · RTX 5090)",
+        "type": "local",
+        "provider": "vllm",
+        "origin": "local",
+        "license": "open_source",
+        "model": "Qwen/Qwen2.5-Omni-7B",
+        "baseUrl": "http://127.0.0.1:8000/v1",
+        "apiKeyMasked": "",
+        "enabled": true
+      }
+    ],
+    "defaults": {
+      "pilotMaxSamples": 3
+    }
+  }
+}

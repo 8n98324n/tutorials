@@ -1,0 +1,13 @@
+config,target,n,obs_rho,shuf_mean,excess_rho,p_excess
+exp3_vat,Self-Sympathy,99,0.094,0.131,-0.037,0.8061
+exp3_vat,Self-Inspired,99,0.551,0.427,0.124,0.0093
+exp3_vat,ObsAV-Sympathy,98,0.101,0.142,-0.041,0.7914
+exp3_vat,ObsAV-Inspiration,99,0.693,0.528,0.165,0.0003
+exp4_vat_physio,Self-Sympathy,99,0.291,0.298,-0.008,0.5695
+exp4_vat_physio,Self-Inspired,99,0.573,0.455,0.118,0.0163
+exp4_vat_physio,ObsAV-Sympathy,98,0.407,0.313,0.095,0.0273
+exp4_vat_physio,ObsAV-Inspiration,99,0.657,0.556,0.1,0.0097
+exp9_agentic,Self-Sympathy,99,0.232,0.207,0.025,0.3042
+exp9_agentic,Self-Inspired,99,0.333,0.259,0.075,0.131
+exp9_agentic,ObsAV-Sympathy,98,0.313,0.204,0.11,0.0447
+exp9_agentic,ObsAV-Inspiration,99,0.463,0.348,0.114,0.0193

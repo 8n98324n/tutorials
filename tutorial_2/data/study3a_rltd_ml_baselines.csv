@@ -1,0 +1,5 @@
+dataset,baseline,n,acc,f1,auc
+rltd,RLTD_ML_AV(LogReg),108,0.7685,0.7685,0.835
+rltd,RLTD_ML_Text(LogReg),108,0.6574,0.655,0.6714
+rltd,RLTD_ML_AV+Text(LogReg),108,0.7685,0.7685,0.8508
+rltd,RLTD_ML_AV+Text(RF),108,0.7407,0.7407,0.8528
