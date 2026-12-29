@@ -1,10 +1,12 @@
-<div align="right"><sub>Version: <b>v2.0.0</b> · Last Updated: <b>2026-12-29</b></sub></div>
+<div align="right"><sub>Version: <b>v1.1.0</b> · Last Updated: <b>2026-12-29</b></sub></div>
 
 <div align="center">
 
-# Tutorial 2: Multimodal LLMs for Psychological Small-Sample Learning (Psych-SSL V4) in PsychAI Research Assistant
+# Tutorial 2: Multimodal LLMs for Psychological Small-Sample Learning in PsychAI Research Assistant
 
-**100% English, Live-Executed Data Analysis & Multi-CSV Composite Figure Reproduction Package**
+**Worked Paper Reproduction: *"Addressing the Psychological Small-Sample Problem with Multimodal Large Language Models (Psych-SSL V4)"***
+
+**English** | [繁體中文](./README.zh-TW.md) | [简体中文](./README.zh-CN.md)
 
 </div>
 
@@ -12,50 +14,33 @@
 
 ## Overview
 
-This directory is a standalone, privacy-safe, **English-only** **PsychAI Research Assistant (PsychAI RA)** tutorial reproducing the statistical, psychometric, machine-learning, and multimodal LLM analyses of our three-study Psych-SSL V4 paper (*Addressing the Psychological Small-Sample Learning Problem with Multimodal Large Language Models: Measurement Safeguards, Cross-Model Replication, and Generalization Across Subtle States*).
+This directory is the complete, tool-verified reproduction package for using **PsychAI Research Assistant (`PsychAI RA`)** to reproduce all empirical analyses and publication figures of the **Psych-SSL V4** paper across Studies 1–3 and Supplementary S3. Developed by **Prof. Shiqun Liu (Ivan Liu)**, Artificial Intelligence and Positive Psychology Research Group, Bay Area School of Applied Psychology, Beijing Normal University ([Personal Webpage](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)).
 
-- **Genuinely Executed by PsychAI RA**: Every Psychometrics (`irr_alpha`, `efa_cfa`, `psych_network`), Traditional Statistics (`anova_lmm`, `corr_partial`, `hierarchical_reg`, `nonparam_group`), and Machine Learning (`rf_model`, `logreg_l2`, `svm_model`, `ridge_lasso`) card—plus all **5 Multi-CSV Composite Publication Figures**—was **actually executed** through PsychAI RA's own backend (`psychai.workbench`) using the sanitized CSV tables in `data/`.
-- **New PsychAI RA Capability — Multi-CSV Composite Plotting (`DATA_PATHS`)**: Real journal figures combine outputs from multiple separate experiments (e.g., Study 1 Gemini + Study 2 Qwen2.5 + CARE-MAS + MODA v2 + LoRA SFT). In PsychAI RA **Step 2.2 Visualization Lab**, you can now toggle-select **multiple CSV files** simultaneously, which are injected into the Python sandbox as `DATA_PATHS` (`dict[filename -> filepath]`) to render 300-DPI multi-panel composite figures (`PNG + SVG + .py`).
-- **100% Privacy-Safe**: Zero raw participant videos and zero PII; only anonymized participant-level and experiment-level CSV tables are included.
-
----
-
-## Step 1: Download & Install PsychAI Research Assistant
-
-1. Download **PsychAI Research Assistant (PsychAI RA)** from its official GitHub repository:
-   - **[https://github.com/8n98324n/PsychAI_RA](https://github.com/8n98324n/PsychAI_RA)**
-2. Install the shared `psychai` core library and launch PsychAI Research Assistant:
-   - **Windows**: Double-click `PsychAI_RA.exe` or `Start_PsychAI_RA.bat`.
-   - **macOS / Linux / Python**: Run `python run_psychai_ra.py` (opens `http://127.0.0.1:8769/?profile=psychai_ra`).
+- **Complete Step-by-Step Operational Tutorial** in **three languages** (English, Traditional Chinese, and Simplified Chinese), specifying exact inputs, tool UI paths, and verified statistical outputs;
+- **32 Sanitized CSV Datasets** ([`data/`](./data/)) covering Study 1 (Gemini 2.5 Flash, Exp 1–15), Study 2 (Qwen2.5-Omni-7B, Exp 8a LoRA SFT vs. Exp 8b Head-FT), Study 1 Exp 4 26-Cue Interpretability Coding, Study 3 (RLTD / MU3D / CH-SIMS-v2), and Supplementary S3 calibration audits;
+- **1-Click Import into PsychAI Research Assistant** (`import_into_psychai.py/.bat/.sh`) loading **18 verified analysis cards** and **6 English 300-DPI Paper empirical figures** (`PNG + SVG`) generated live via PsychAI RA's Multi-CSV Visualization Lab (`DATA_PATHS`).
 
 ---
 
-## Step 2: One-Click Import Tutorial 2 as an Independent Project
+## Online Book & Documentation (English)
 
-### Method A: One-Click Local Importer Script (Recommended)
-
-Run the lightweight importer script inside this folder:
-- **Windows**: Double-click `import_into_psychai.bat` (or run `python import_into_psychai.py --psychai-dir <your_PsychAI_RA_folder>`).
-- **macOS / Linux**: Run `bash import_into_psychai.sh` (or `python3 import_into_psychai.py --psychai-dir <your_PsychAI_RA_folder>`).
-
-Then open PsychAI Research Assistant (`http://127.0.0.1:8769/?profile=psychai_ra`) and select **`Tutorial 2: Multimodal LLMs for Psychological Small-Sample Learning (Psych-SSL V4)`** in the top project switcher!
-
-### Method B: Direct JSON Import inside PsychAI RA UI
-
-1. Launch PsychAI Research Assistant (`http://127.0.0.1:8769/?profile=psychai_ra`).
-2. Click **`📂 Import JSON`** in the top bar and select [`project_state_tutorial2_complete.json`](./project_state_tutorial2_complete.json).
-3. PsychAI RA registers it as an independent project (`tutorial_2_psych_ssl`) without overwriting your existing work.
+| Resource | Link |
+| :--- | :--- |
+| **📖 Online Book — T2-01 (Setup, Import & 18 Analyses)** | **[https://8n98324n.github.io/tutorials/t2_overview/](https://8n98324n.github.io/tutorials/t2_overview/)** |
+| **📖 Online Book — T2-02 (Paper Figures 6–9 & Supp S1/S3)** | **[https://8n98324n.github.io/tutorials/t2_figures/](https://8n98324n.github.io/tutorials/t2_figures/)** |
+| **Complete Standalone Tutorial (Markdown)** | [`TUTORIAL_EN.md`](./TUTORIAL_EN.md) |
+| **Pre-Built PsychAI RA Project Snapshot** | [`project_state_tutorial2_complete.json`](./project_state_tutorial2_complete.json) |
+| **Tool-Generated 300-DPI Paper Figures (PNG + SVG)** | [`psychai_outputs/figures/`](./psychai_outputs/figures/) |
 
 ---
 
-## Included Live-Executed Analyses & Multi-CSV Composite Figures
+## Quick Start: 3-Step Reproduction
 
-| PsychAI RA Toolbox | Live-Executed Cards / Figures | Data Source (`data/`) |
-| :--- | :--- | :--- |
-| **🧠 Psychometrics** | `irr_alpha` (3 blinded human raters ICC / Cronbach $\alpha$), `efa_cfa` (ET1–ET4 construct structure), `psych_network` (8-node affective partial correlation network) | `study1_observer_composite_scores_clean.csv`, `study1_selfreport_clean.csv`, `study1_study2_merged_participant_level.csv` |
-| **📊 Traditional Statistics** | 2×2 Condition ANOVA on Qwen2.5 Inspiration & Self-Sympathy, Three-Criterion Partial Correlations, Hierarchical Regression, Kruskal-Wallis Non-Parametric Test (with Bootstrap / Permutation / FDR) | `study1_study2_merged_participant_level.csv` |
-| **🤖 Machine Learning** | 4-Class Random Forest, L2 Logistic Regression, RBF-SVM (5-Fold CV + 2D PCA Decision Boundaries + Calibration) & Ridge Regression | `study1_study2_merged_participant_level.csv` |
-| **✨ Multimodal LLM Analysis** | Study 1 & 2 Modality Progression (Gemini 2.5 Flash & Local Qwen2.5-Omni-7B), Multi-Agent Evidence Integration (Agentic / CARE-MAS / MODA v2), Out-of-Fold LoRA SFT (78.0%), Study 3 & 4 Cross-Dataset Transfer & Frozen Head-FT | Frozen V4 prediction tables + verbatim prompts |
-| **🎨 Step 2.2 Multi-CSV Visualization Lab** | **5 Multi-CSV Composite 300-DPI Publication Figures** (`PNG + SVG + reproducible .py`) combining up to 5 CSVs per figure via `DATA_PATHS` | All sanitized CSVs in `data/` |
-
-For the step-by-step walkthrough and Multi-CSV plotting recipes, see [`docs/Tutorial2_Figure_and_Analysis_Guide_en.md`](./docs/Tutorial2_Figure_and_Analysis_Guide_en.md).
+1. **Install & Launch PsychAI Research Assistant** (separate repository: [`psychai_ra`](https://github.com/8n98324n/psychai_ra)):
+   - Requires Python 3.10+ (`numpy pandas scipy scikit-learn statsmodels matplotlib seaborn`).
+2. **Import Tutorial 2 into PsychAI Research Assistant**:
+   - **Windows**: Double-click [`import_into_psychai.bat`](./import_into_psychai.bat)
+   - **macOS / Linux / WSL**: Run `python import_into_psychai.py` (or `./import_into_psychai.sh`)
+3. **Open & Explore**:
+   - Launch PsychAI Research Assistant (`http://127.0.0.1:8769/?profile=psychai_ra`), click **Reload**, and select **`Tutorial 2: Multimodal LLMs for Psychological Small-Sample Learning (Psych-SSL V4)`** in the top project switcher.
+   - Follow [`TUTORIAL_EN.md`](./TUTORIAL_EN.md) to inspect or re-run any of the 18 analysis cards (Step 2.1) and 6 Multi-CSV Paper figures (Step 2.2).
