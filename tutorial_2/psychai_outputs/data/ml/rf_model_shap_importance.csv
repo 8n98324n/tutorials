@@ -1,0 +1,5 @@
+﻿feature,mean_abs_shap,primary_feature_importance,permutation_importance,importance_source,shap_engine
+qwen_vatp_insp,0.14436,0.38671,0.41942,Native Feature Importance (Gini / Gain),TreeSHAP
+qwen_vatp_symp,0.09379,0.20078,0.31456,Native Feature Importance (Gini / Gain),TreeSHAP
+obs_silent_ins,0.05859,0.21143,0.18641,Native Feature Importance (Gini / Gain),TreeSHAP
+obs_silent_sym,0.03413,0.20108,0.14369,Native Feature Importance (Gini / Gain),TreeSHAP

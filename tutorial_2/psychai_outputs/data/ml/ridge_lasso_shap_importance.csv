@@ -1,0 +1,5 @@
+﻿feature,mean_abs_shap,primary_feature_importance,permutation_importance,importance_source,shap_engine
+qwen_vatp_insp,0.99885,1.06759,0.98452,Native Feature Importance (|Std. β|),LinearSHAP
+qwen_vatp_symp,0.23255,0.27145,0.08089,Native Feature Importance (|Std. β|),LinearSHAP
+obs_silent_sym,0.11264,0.14421,0.02209,Native Feature Importance (|Std. β|),LinearSHAP
+obs_silent_ins,0.05657,0.07443,0.00283,Native Feature Importance (|Std. β|),LinearSHAP

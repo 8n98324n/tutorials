@@ -1,0 +1,5 @@
+﻿feature,mean_abs_shap,primary_feature_importance,permutation_importance,importance_source,shap_engine
+qwen_vatp_insp,0.05433,0.23495,0.23495,Permutation Importance (ΔAcc),KernelSHAP
+qwen_vatp_symp,0.02263,0.16311,0.16311,Permutation Importance (ΔAcc),KernelSHAP
+obs_silent_ins,0.02168,0.08155,0.08155,Permutation Importance (ΔAcc),KernelSHAP
+obs_silent_sym,0.01263,0.04466,0.04466,Permutation Importance (ΔAcc),KernelSHAP

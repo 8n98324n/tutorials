@@ -23,6 +23,7 @@ This repository hosts official tutorials, user manuals, public-dataset reconstru
 | Directory | Topic | Highlights | Online Book & Downloads |
 | :--- | :--- | :--- | :--- |
 | [`tutorial_1/`](./tutorial_1/) | End-to-End Multimodal Computational Psychology (*"Words vs. Feelings"*) | 15-chapter User Manual & Algorithm Principles Guide, 74 Stage 4.1 modules, 10 raw sensing channels, 49 verified figures, and 3-study APA manuscript | [📖 Online Book (EN)](https://8n98324n.github.io/tutorials/) · [Markdown Guide](./tutorial_1/README.md) · [PDF Chapters](./tutorial_1/docs/en/manual_pdfs/) |
+| [`tutorial_2/`](./tutorial_2/) | PsychAI RA Live Data Analysis & Multi-CSV Composite Figure Reproduction (*Psych-SSL V4*, English-Only) | 16 live-executed Psychometrics / Stats / ML / MLLM cards, new Multi-CSV Composite Plotting (`DATA_PATHS`) generating 5 publication-ready 300-DPI composite figures (`PNG + SVG + .py`), and 1-click PsychAI RA importer | [📖 Online Book (EN)](https://8n98324n.github.io/tutorials/t2_overview/) · [Guide & Import](./tutorial_2/README.md) · [Figure Cookbook](./tutorial_2/docs/Tutorial2_Figure_and_Analysis_Guide_en.md) |
 
 ## Quick Start
 

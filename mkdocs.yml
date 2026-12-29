@@ -88,6 +88,9 @@ plugins:
             "Ch 13 · Study 2 Walkthrough": 第 13 章 · 研究二實操覆盤
             "Ch 14 · Study 3 & Submission Walkthrough": 第 14 章 · 研究三與投稿收官覆盤
             "Ch 15 · Full Empirical Manuscript": 第 15 章 · 完整可投稿實證論文成稿
+            "Part IV · Tutorial 2 (PsychAI RA · Psych-SSL V4)": 第四篇 · 教學範例 2（PsychAI RA · 心理學小樣本多模態大模型）
+            "T2-01 · Setup, Import & 18 Data Analyses": T2-01 · 安裝匯入與 18 項核心數據分析指南
+            "T2-02 · Publication Figures (Paper Fig 6–9 & Supp S1/S3)": T2-02 · 論文實證圖表復現（Paper Fig 6–9 與 Supp S1/S3）
         - locale: zh
           name: 简体中文
           build: true
@@ -112,6 +115,9 @@ plugins:
             "Ch 13 · Study 2 Walkthrough": 第 13 章 · 研究二实操复盘
             "Ch 14 · Study 3 & Submission Walkthrough": 第 14 章 · 研究三与投稿收官复盘
             "Ch 15 · Full Empirical Manuscript": 第 15 章 · 完整可投稿实证论文成稿
+            "Part IV · Tutorial 2 (PsychAI RA · Psych-SSL V4)": 第四篇 · 教学范例 2（PsychAI RA · 心理学小样本多模态大模型）
+            "T2-01 · Setup, Import & 18 Data Analyses": T2-01 · 安装导入与 18 项核心数据分析指南
+            "T2-02 · Publication Figures (Paper Fig 6–9 & Supp S1/S3)": T2-02 · 论文实证图表复现（Paper Fig 6–9 与 Supp S1/S3）
 
 nav:
   - Home: index.md
@@ -133,3 +139,6 @@ nav:
       - "Ch 13 · Study 2 Walkthrough": ch13.md
       - "Ch 14 · Study 3 & Submission Walkthrough": ch14.md
       - "Ch 15 · Full Empirical Manuscript": ch15.md
+  - "Part IV · Tutorial 2 (PsychAI RA · Psych-SSL V4)":
+      - "T2-01 · Setup, Import & 18 Data Analyses": t2_overview.md
+      - "T2-02 · Publication Figures (Paper Fig 6–9 & Supp S1/S3)": t2_figures.md

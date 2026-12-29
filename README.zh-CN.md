@@ -23,6 +23,7 @@
 | 目录 | 主题 | 核心内容 | 在线电子书与资源 |
 | :--- | :--- | :--- | :--- |
 | [`tutorial_1/`](./tutorial_1/) | 端到端多模态计算心理学实战（《“口是心非”的情绪》） | 15 章完整使用手册与算法原理指南、阶段 4.1 九大工具箱 74 模块、十通道原始感测数据、49 幅真实图表与三研究完整论文 | [📖 在线电子书（简中）](https://8n98324n.github.io/tutorials/zh/) · [复现说明](./tutorial_1/README.zh-CN.md) · [分章 PDF](./tutorial_1/docs/zh-CN/manual_pdfs/) |
+| [`tutorial_2/`](./tutorial_2/) | PsychAI RA 全英文数据分析与多表组合出版级作图实战（*Psych-SSL V4* 三研究） | 全英文实算（心理测量 3 + 传统统计 5 + 机器学习 4 + 大模型 4）＋ Step 2.2 多 CSV 组合绘图 (`DATA_PATHS`) 实算产出 5 幅 300-DPI 出版级组合图、一键导入 PsychAI RA | [📖 Online Book (EN)](https://8n98324n.github.io/tutorials/t2_overview/) · [English Guide & Import](./tutorial_2/README.md) · [Figure Cookbook (EN)](./tutorial_2/docs/Tutorial2_Figure_and_Analysis_Guide_en.md) |
 
 ## 快速开始
 
